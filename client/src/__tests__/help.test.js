@@ -29,6 +29,7 @@ const QUESTIONS = [
 const NEW_FEATURES = [
   ['How does the medicine check work?', 'medcheck'],
   ['Can I see what the pipeline answered on one question?', 'cases'],
+  ['How do clinician reviewers sign in?', 'review'],
 ];
 
 // 10 held-out questions, written after the tuning above and never tuned on (first and only run: see the log line).

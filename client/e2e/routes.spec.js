@@ -8,6 +8,7 @@ const screens = [
   ['/methodology', /^Methodology · /, 'Methodology'],
   ['/datasets', /^Datasets and licences · /, 'Datasets and licences'],
   ['/limitations', /^Limitations · /, 'Limitations'],
+  ['/review', /^Clinician review · /, 'Clinician review'],
   ['/about', /^About this site · /, 'About this site'],
   ['/your-data', /^Your data · /, 'Your data'],
 ];
@@ -64,11 +65,11 @@ test('the negative results stay visible', async ({ page }) => {
 });
 
 const INPUTS = { '/about': 1, '/cases': 1, '/medicine-check': 5 }; // help box; case search; medicine check (3 lists + 2 numbers)
-test('no sign-in; inputs only where a feature needs them', async ({ page }) => {
+test('sign-in only on the review pages; inputs only where a feature needs them', async ({ page }) => {
   for (const [path] of screens) {
     await page.goto(path);
     await expect(page.locator('input, textarea')).toHaveCount(INPUTS[path] || 0);
-    await expect(page.getByText(/log ?in|sign ?in|password/i)).toHaveCount(0);
+    if (!['/review', '/your-data'].includes(path)) await expect(page.getByText(/log ?in|sign ?in|password/i)).toHaveCount(0);
   }
 });
 

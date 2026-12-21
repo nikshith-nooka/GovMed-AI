@@ -41,7 +41,7 @@ writeFileSync(join(site, '_headers'), `/*\n  Cache-Control: ${REVALIDATE}, no-tr
 
 writeFileSync(join(out, 'headers.json'), JSON.stringify(headers));
 cpSync(join(import.meta.dirname, 'worker.js'), join(out, 'worker.js'));
-cpSync(join(import.meta.dirname, 'routes.js'), join(out, 'routes.js'));
+for (const f of ['routes.js', 'review.js', 'review_items.json']) cpSync(join(import.meta.dirname, f), join(out, f));
 writeFileSync(join(out, 'wrangler.json'), JSON.stringify({
   name: `nikshith-${NAME}`,
   main: 'worker.js',
@@ -52,6 +52,9 @@ writeFileSync(join(out, 'wrangler.json'), JSON.stringify({
   // The custom domain makes the DNS record; the explicit route wins over the zone's wildcard *.nikshith.cv/* route
   // (which points at the portfolio Worker).
   routes: [{ pattern: `${NAME}.${DOMAIN}`, custom_domain: true }, { pattern: `${NAME}.${DOMAIN}/*`, zone_name: DOMAIN }],
+  // Clinician review accounts and ratings. Secrets (never in git or here): INVITE_CODE, OWNER_EXPORT_TOKEN,
+  // set with `npx wrangler@4 secret put <NAME> --config .cloudflare/wrangler.json`.
+  d1_databases: [{ binding: 'DB', database_name: 'govmed-reviews', database_id: '5f768f63-4ded-4192-90c7-8032158e01fa', migrations_dir: '../migrations' }],
   assets: { directory: './public', binding: 'ASSETS', not_found_handling: 'none', run_worker_first: ['/api/*'] },
 }, null, 2));
 console.log(`.cloudflare/ is ready for ${NAME}.${DOMAIN}`);

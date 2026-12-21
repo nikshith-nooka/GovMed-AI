@@ -24,7 +24,7 @@ describe('routes', () => {
     }
   });
   it('anything else is not a screen', () => {
-    for (const p of ['/admin', '/login', '/api/x', '/missing.js', '/workspace', '/clinician-review', '/results/x']) {
+    for (const p of ['/admin', '/login', '/api/x', '/missing.js', '/workspace', '/clinician-review', '/api/review/me', '/results/x']) {
       expect(APP_ROUTES.test(p), p).toBe(false);
       expect(pageOf(p), p).toBeNull();
     }

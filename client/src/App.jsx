@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { DESCRIPTIONS, NAV, PATHS, pageOf, titleOf } from './pages.js';
 import { REPO } from './data.js';
 import { Cases } from './Cases.jsx';
+import { Review, ReviewerData } from './Review.jsx';
 import { MedicineCheck } from './MedicineCheck.jsx';
 import { About, Datasets, Limitations, Methodology, Overview, Results } from './Screens.jsx';
 
@@ -56,7 +57,7 @@ function NotFound() {
     <>
       <p className="num muted">404</p>
       <h1>There's nothing on this page</h1>
-      <ErrorText title="Page not found">The address may be mistyped, or the page has moved. This site has no sign-in, admin or API pages.</ErrorText>
+      <ErrorText title="Page not found">The address may be mistyped, or the page has moved. This site has no admin pages. Invited clinician reviewers sign in on the Clinician review page.</ErrorText>
       <Link to="/" className="btn btn-primary">Go to the overview</Link>
     </>
   );
@@ -81,18 +82,19 @@ function YourData() {
   return (
     <div className="prose">
       <h1>Your data</h1>
-      <p>This site has no accounts, no analytics and no cookies. It never sends anything you do here to a server: the help box on About answers inside your browser.</p>
+      <p>The public site has no accounts, no analytics and no tracking. Reading results, Try a case, the Medicine check and the help box all work inside your browser and send nothing you type to a server.</p>
       <p>Your browser also keeps a copy of the site's own files (not your data) so it works offline; clearing this site's data in your browser settings removes it.</p>
       <p>The only thing it keeps about you is your theme choice (Light or Dark), in this browser's local storage under the name <code>{THEME_KEY}</code>. Choosing Auto removes it.</p>
       <p>Stored right now: <strong>{stored.length ? stored.join(', ') : 'nothing'}</strong>.</p>
       <button type="button" className="btn btn-danger" onClick={wipe}>Delete all GovBench data in this browser</button>
       {status && <p role="status" className="status">{status}</p>}
       {error && <ErrorText title="Could not delete">{error}</ErrorText>}
+      <ReviewerData />
     </div>
   );
 }
 
-const SCREENS = { overview: Overview, medicine: MedicineCheck, cases: Cases, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
+const SCREENS = { overview: Overview, medicine: MedicineCheck, cases: Cases, review: Review, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
 
 /** True while the browser says it has no connection. */
 function useOffline() {

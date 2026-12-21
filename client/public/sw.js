@@ -24,6 +24,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (new URL(req.url).pathname.startsWith('/api/')) return; // review API: always the network, never cached
   if (req.mode === 'navigate') {
     // Every screen is the same app page; a 404 page from the network is passed through, not cached.
     e.respondWith(fetch(req).then((res) => {

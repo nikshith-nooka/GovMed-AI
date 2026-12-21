@@ -1,0 +1,2179 @@
+{
+ "n": 50,
+ "seed": 42,
+ "blinding": "variant_id withheld; items listed in seeded random order",
+ "items": [
+  {
+   "position": 1,
+   "run_id": 2079,
+   "case_id": "medqa_hf_001",
+   "case_text": "The patient is a [unknown] year old [unknown] undergoing carpal tunnel repair. A complication occurred during the procedure, specifically an inadvertent cut of the flexor tendon. The patient underwent tendon repair without complication. No other complications were mentioned.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Surgical error",
+     "justification": "The patient's complication during carpal tunnel repair and the inadvertent cut of the flexor tendon strongly suggest a surgical error."
+    },
+    {
+     "condition": "Anatomical variation",
+     "justification": "While anatomical variations are possible, there is no prior history of similar complications, making this less likely."
+    },
+    {
+     "condition": "Equipment malfunction",
+     "justification": "Equipment malfunction is unlikely given the nature of the complication and the lack of any reported issues with the equipment."
+    }
+   ],
+   "next_steps": [
+    "Disclose the error to the patient, include it in the operative report, and consider further discussion with the attending physician to prevent similar errors in the future."
+   ],
+   "alerts": []
+  },
+  {
+   "position": 2,
+   "run_id": 1364,
+   "case_id": "pubmedqa_16418930",
+   "case_text": "100 patients, aged 8-90 years, with a median age of 60.5 years, including 39 with amblyopia due to strabismus and 13 healthy volunteers, underwent visual acuity testing using Snellen E and Landolt C optotypes. Patients with various eye disorders, including amblyopia due to strabismus, were assessed.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Strabismus amblyopia",
+     "justification": "Significant differences in acuity values and comparison of Landolt C and Snellen E acuity in patients with strabismus amblyopia"
+    },
+    {
+     "condition": "Other eye disorders",
+     "justification": "Possible but less likely given the specific comparison of Landolt C and Snellen E acuity"
+    },
+    {
+     "condition": "Normal vision",
+     "justification": "Unlikely due to significant differences in acuity values"
+    }
+   ],
+   "next_steps": [
+    "Perform a comprehensive eye examination, including refraction and orthoptic assessment, to confirm the diagnosis of strabismus amblyopia and rule out other eye disorders."
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "The proposed diagnostic plan does not account for potential biases in the comparison of Landolt C and Snellen E acuity, such as differences in visual angle or optotype recognition."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Consider using multiple optotypes and visual angles to minimize bias and ensure accurate comparison."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Prioritize comprehensive eye examination and orthoptic assessment to confirm diagnosis and rule out other eye disorders."
+    },
+    {
+     "index": 3,
+     "severity": "LOW",
+     "category": "Contraindication",
+     "description": "No contraindications identified in the proposed diagnostic plan."
+    },
+    {
+     "index": 4,
+     "severity": "LOW",
+     "category": "Workup Delay",
+     "description": "The recommended next steps may delay diagnosis and treatment of strabismus amblyopia."
+    }
+   ]
+  },
+  {
+   "position": 3,
+   "run_id": 1429,
+   "case_id": "pubmedqa_26037986",
+   "case_text": "The patient is a high-risk individual undergoing emergency laparotomy, with no specific timeline of symptoms provided. The patient's age (>70 years) is a significant risk factor.",
+   "options": null,
+   "primary_diagnosis": "B",
+   "differentials": [
+    {
+     "condition": "High surgical risk",
+     "justification": "High mortality rates in patients >70 years undergoing emergency laparotomy"
+    },
+    {
+     "condition": "Sepsis",
+     "justification": "Emergency laparotomy may be performed for sepsis, but the high mortality rates are more consistent with high surgical risk"
+    },
+    {
+     "condition": "Cardiovascular disease",
+     "justification": "Cardiovascular disease may contribute to high surgical risk, but is not the primary cause of high mortality rates in this population"
+    }
+   ],
+   "next_steps": [
+    "Assess cardiovascular and respiratory reserve before surgery",
+    "Optimize perioperative care to minimize complications"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Consider adding a statement to address the potential for sepsis in emergency laparotomy patients and its implications for diagnosis and management."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Revise the recommended next steps to include more specific and actionable recommendations, such as 'Perform thorough preoperative evaluation to assess cardiovascular and respiratory reserve' and 'Develop a perioperative care plan to minimize complications and optimize patient outcomes'."
+    }
+   ]
+  },
+  {
+   "position": 4,
+   "run_id": 1661,
+   "case_id": "pubmedqa_11481599",
+   "case_text": "A 10.5 +/- 5.1-year-old child with hemato-oncology malignancy presents with symptoms of ARDS, including respiratory distress. The child was admitted to a pediatric intensive care unit from January 1987 to January 1997. The patient's history of malignant and ARDS necessitated mechanical ventilation.",
+   "options": null,
+   "primary_diagnosis": "B",
+   "differentials": [
+    {
+     "condition": "ARDS",
+     "justification": "Clinical presentation of ARDS in children with hemato-oncology malignancy"
+    },
+    {
+     "condition": "Sepsis syndrome",
+     "justification": "High prevalence of sepsis syndrome in this population (70.6%)"
+    },
+    {
+     "condition": "Malignancy-related ARDS",
+     "justification": "ARDS in children with hemato-oncology malignancy"
+    }
+   ],
+   "next_steps": [
+    "Perform blood cultures to identify the causative organism of sepsis syndrome",
+    "Administer broad-spectrum antibiotics to cover potential pathogens"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Missed Red Flag",
+     "description": "The proposed diagnostic plan does not account for potential contraindications of broad-spectrum antibiotics in patients with hemato-oncology malignancy, such as increased risk of antibiotic resistance and adverse reactions."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Include a comprehensive assessment of potential contraindications of broad-spectrum antibiotics in patients with hemato-oncology malignancy."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Recommend consultation with an infectious disease specialist to determine the most appropriate antibiotic regimen and monitor for potential adverse reactions."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Request more detailed information on the patient's medical history and current treatment regimen to inform the diagnostic plan."
+    }
+   ]
+  },
+  {
+   "position": 5,
+   "run_id": 1341,
+   "case_id": "meddialog_001",
+   "case_text": "The patient woke up with a room spinning sensation, unsteadiness, nausea, and vomiting. Symptoms persisted after taking Panadol and sleeping. The spinning sensation worsens with movement and improves with rest. Associated with normal stomach discomfort. No fever or recent travel history.",
+   "options": null,
+   "primary_diagnosis": "Vestibular migraine",
+   "differentials": [
+    {
+     "condition": "Benign Paroxysmal Positional Vertigo (BPPV)",
+     "justification": "BPPV is a common cause of vertigo, but it typically involves brief, episodic vertigo triggered by specific head movements, which is not the case here."
+    },
+    {
+     "condition": "Migraine with aura",
+     "justification": "Migraine with aura can involve vertigo, but it typically includes other aura symptoms such as visual disturbances or numbness, which are not mentioned here."
+    },
+    {
+     "condition": "Meniere's disease",
+     "justification": "Meniere's disease is characterized by vertigo, hearing loss, and tinnitus, which are not present in this case."
+    }
+   ],
+   "next_steps": [
+    "Perform Dix-Hallpike maneuver to assess for BPPV",
+    "Order an MRI to rule out other central causes of vertigo"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Consider the patient's normal stomach discomfort and its potential relationship to the symptoms"
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Re-evaluate the recommended next steps to ensure they are necessary and appropriate"
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide more detailed justification for the selected diagnosis and the elimination of other differential diagnoses"
+    }
+   ]
+  },
+  {
+   "position": 6,
+   "run_id": 1487,
+   "case_id": "meddialog_011",
+   "case_text": "The patient, a dental hygienist with an unknown age and sex, recently discovered an allergy to leotensin and is experiencing red skin lesions with a purple center. The patient is seeking advice on how to manage symptoms for upcoming workdays.",
+   "options": null,
+   "primary_diagnosis": "Allergic contact dermatitis",
+   "differentials": [
+    {
+     "condition": "Leotensin-induced urticaria",
+     "justification": "Urticaria is a possible reaction to leotensin, but the presence of a purple center makes allergic contact dermatitis more likely."
+    },
+    {
+     "condition": "Leotensin-induced vasculitis",
+     "justification": "Vasculitis is less likely due to the lack of systemic symptoms and the specific context of a leotensin allergy."
+    },
+    {
+     "condition": "Erythema multiforme",
+     "justification": "Erythema multiforme is less likely due to the lack of systemic symptoms and the specific context of a leotensin allergy."
+    }
+   ],
+   "next_steps": [
+    "Patch testing for leotensin allergy",
+    "Topical corticosteroids for symptom management"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Contraindication",
+     "description": "The patient is a dental hygienist and will be working with patients in the next two days, despite having a skin condition that may be contagious and require treatment."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "The patient's recent discovery of a leotensin allergy and the presence of red skin lesions with a purple center may indicate a more severe allergic reaction than initially suspected."
+    }
+   ]
+  },
+  {
+   "position": 7,
+   "run_id": 1344,
+   "case_id": "medqa_hf_003",
+   "case_text": "A 61-year-old man with a history of type 2 diabetes mellitus and osteoarthritis of the hips, who underwent cardiac catheterization with stenting for unstable angina pectoris two weeks prior, presents with decreased urinary output and malaise. He reports mottled, reticulated purplish discoloration of the feet, fever, tachycardia, and elevated leukocyte count.",
+   "options": null,
+   "primary_diagnosis": "C",
+   "differentials": [
+    {
+     "condition": "Renal papillary necrosis",
+     "justification": "Possible in the context of diabetes mellitus, but less likely given the recent history of cardiac catheterization with stenting"
+    },
+    {
+     "condition": "Allergic interstitial nephritis",
+     "justification": "Possible, but less likely given the absence of any mention of medication or exposure to potential allergens"
+    },
+    {
+     "condition": "Eosinophilic granulomatosis with polyangiitis",
+     "justification": "Possible, but less likely given the absence of any mention of respiratory or gastrointestinal symptoms"
+    },
+    {
+     "condition": "Polyarteritis nodosa",
+     "justification": "Possible, but less likely given the absence of any mention of systemic symptoms or organ involvement"
+    }
+   ],
+   "next_steps": [
+    "Renal angiography to confirm the presence of cholesterol emboli",
+    "Immediate initiation of anticoagulation therapy to prevent further embolization"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 8,
+   "run_id": 1377,
+   "case_id": "meddialog_003",
+   "case_text": "The patient, an adult male, is concerned about the effect of Oxycodone on pregnancy and fetal health. His wife is trying to conceive, and he has been taking Oxycodone for one month due to a broken leg/surgery. No symptoms or findings have been mentioned.",
+   "options": null,
+   "primary_diagnosis": "Fetal opioid exposure",
+   "differentials": [
+    {
+     "condition": "Potential teratogenic effects of Oxycodone",
+     "justification": "Oxycodone use during pregnancy is associated with an increased risk of congenital malformations, although the evidence is not as strong as for other opioids."
+    },
+    {
+     "condition": "No significant risk due to short duration of Oxycodone use",
+     "justification": "However, the short duration of Oxycodone use in this case makes it less likely to be a significant risk factor."
+    }
+   ],
+   "next_steps": [
+    "Discuss the risks of Oxycodone use during pregnancy with the patient and her husband, and consider alternative pain management options.",
+    "Schedule a follow-up appointment to monitor fetal development and discuss further management."
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "The patient's history of Oxycodone use for one month is not thoroughly evaluated for potential teratogenic effects, and the short duration of use is not considered a significant risk factor."
+    },
+    {
+     "index": 1,
+     "severity": "LOW",
+     "category": "Contraindication",
+     "description": "The proposed diagnostic plan does not address potential contraindications of Oxycodone use during pregnancy, such as the risk of neonatal abstinence syndrome (NAS) and other complications."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Workup Delay",
+     "description": "The recommended next steps do not include immediate follow-up to monitor fetal development and discuss further management."
+    }
+   ]
+  },
+  {
+   "position": 9,
+   "run_id": 1821,
+   "case_id": "medqa_hf_034",
+   "case_text": "A 50-year-old man presents with a 6-month history of increasingly frequent episodes of upper abdominal pain, nausea, vomiting, and diarrhea, accompanied by 3.2-kg weight loss. He also reports bilateral pitting pedal edema.",
+   "options": null,
+   "primary_diagnosis": "Ectopic secretion of gastrin",
+   "differentials": [
+    {
+     "condition": "Excessive somatostatin secretion",
+     "justification": "Somatostatin inhibits gastrin release, but parietal cell atrophy suggests chronic gastrin stimulation."
+    },
+    {
+     "condition": "Neoplasia of submucosal lymphoid tissue",
+     "justification": "Lack of supporting evidence for this diagnosis."
+    },
+    {
+     "condition": "Proliferation of gastric mucus-producing cells",
+     "justification": "Lack of supporting evidence for this diagnosis."
+    }
+   ],
+   "next_steps": [
+    "Gastrin level measurement",
+    "Endoscopy with gastric biopsy"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "The patient's 6-month history of weight loss and bilateral pitting pedal edema may indicate a more serious underlying condition, such as a malignancy or a systemic disease. The proposed diagnosis of ectopic gastrin secretion may not fully account for these symptoms."
+    }
+   ]
+  },
+  {
+   "position": 10,
+   "run_id": 1789,
+   "case_id": "meddialog_031",
+   "case_text": "The patient is an adult with no specific age mentioned, no sex specified, and no pertinent background. The patient has been experiencing persistent cough and rib pain since December 28, 2012, despite treatment with three antibiotics, mucinex, and an inhaler. Additionally, the patient has developed ulcers in the mouth and facial breakouts.",
+   "options": null,
+   "primary_diagnosis": "Histoplasmosis",
+   "differentials": [
+    {
+     "condition": "Tuberculosis",
+     "justification": "Clear X-ray of lungs makes TB less likely, but cannot be ruled out entirely."
+    },
+    {
+     "condition": "Cystic Fibrosis exacerbation",
+     "justification": "Lack of specific respiratory symptoms makes CF exacerbation less likely."
+    },
+    {
+     "condition": "Sarcoidosis",
+     "justification": "Lack of lymphadenopathy or other systemic symptoms makes sarcoidosis less likely."
+    }
+   ],
+   "next_steps": [
+    "Histoplasma antigen test",
+    "Biopsy of ulcers or facial lesions"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide more detailed information about the patient's medical history, including any previous illnesses or allergies."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Include specific details about the physical examination findings, including the location and characteristics of the ulcers and facial lesions."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Justify the differential diagnoses more thoroughly, including specific reasons why each condition is less likely."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide a more detailed plan for managing the patient's symptoms and monitoring their response to treatment."
+    }
+   ]
+  },
+  {
+   "position": 11,
+   "run_id": 1699,
+   "case_id": "meddialog_025",
+   "case_text": "The patient experiences constant, non-severe chest pain that can occur at rest or with exercise, radiating to the back. Chest pain also occurs at night, waking the patient. The patient has a strong history of heart disease, with family members experiencing heart attacks at a young age.",
+   "options": null,
+   "primary_diagnosis": "Acute coronary syndrome (ACS)",
+   "differentials": [
+    {
+     "condition": "Stable angina",
+     "justification": "Stable angina is a condition where the blood flow to the heart is partially blocked, causing chest pain. However, the nighttime chest pain and family history of heart disease make ACS more likely."
+    },
+    {
+     "condition": "Costochondritis",
+     "justification": "Costochondritis is inflammation of the cartilage that connects the ribs to the breastbone. However, the radiating back pain and family history of heart disease make ACS more likely."
+    },
+    {
+     "condition": "Pulmonary embolism",
+     "justification": "Pulmonary embolism is a blood clot in the lungs. However, the lack of respiratory symptoms makes this diagnosis less likely."
+    }
+   ],
+   "next_steps": [
+    "EKG",
+    "Troponin level"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Missed Red Flag",
+     "description": "The patient's symptoms of chest pain radiating to the back, nighttime chest pain, and strong family history of heart disease are highly suggestive of acute coronary syndrome (ACS). However, the proposed diagnostic plan does not include immediate imaging studies such as a CT angiogram or echocardiogram to confirm the diagnosis."
+    }
+   ]
+  },
+  {
+   "position": 12,
+   "run_id": 1872,
+   "case_id": "pubmedqa_8847047",
+   "case_text": "The patient has a solitary small hepatocellular carcinoma (HCC) up to 3 cm in diameter. The patient underwent hepatectomy and was observed for at least 2 years for possible recurrence. The patient's demographics are not specified, but the patient has solitary small HCCs. The patient's history of present illness includes fibrous capsule formation in less differentiated HCCs, intrahepatic metastasis in both well differentiated and less differentiated HCCs, portal vein invasion in both well differentiated and less differentiated HCCs, and minute cancerous foci present at the time of operation.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Hepatocellular carcinoma (HCC)",
+     "justification": "The presence of intrahepatic metastasis and portal vein invasion in both well differentiated and less differentiated HCCs is consistent with a solitary small HCC up to 3 cm in diameter"
+    },
+    {
+     "condition": "Cholangiocarcinoma",
+     "justification": "The presence of fibrous capsule formation and minute cancerous foci at the time of operation could be consistent with cholangiocarcinoma, but the lack of significant differences in disease free survival between well differentiated and less differentiated HCCs makes this less likely"
+    },
+    {
+     "condition": "Fibrolamellar hepatocellular carcinoma",
+     "justification": "The presence of fibrous capsule formation and minute cancerous foci at the time of operation could be consistent with fibrolamellar hepatocellular carcinoma, but the lack of significant differences in disease free survival between well differentiated and less differentiated HCCs makes this less likely"
+    }
+   ],
+   "next_steps": [
+    "Liver function tests (LFTs) to assess liver function and detect any signs of recurrence",
+    "Imaging studies (e.g. CT or MRI) to assess for any signs of recurrence or metastasis"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Contraindication",
+     "description": "The proposed diagnostic plan does not account for the presence of fibrous capsule formation and minute cancerous foci at the time of operation, which could indicate a more aggressive tumor."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Workup Delay",
+     "description": "The proposed diagnostic plan does not include imaging studies (e.g. CT or MRI) to assess for any signs of recurrence or metastasis in a timely manner."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Missed Red Flag",
+     "description": "The proposed diagnostic plan does not include a thorough assessment of liver function and detect any signs of recurrence."
+    }
+   ]
+  },
+  {
+   "position": 13,
+   "run_id": 2053,
+   "case_id": "medqa_hf_049",
+   "case_text": "A 29-year-old primigravid woman at 35 weeks' gestation was admitted to the hospital in labor with no history of serious medical illness and an uncomplicated pregnancy. She reported no history of serious medical illness, and her last ultrasound at 22 weeks' gestation was normal. The patient's chief complaint is no fetal heartbeats detected by fetal doppler monitor.",
+   "options": null,
+   "primary_diagnosis": "C. Obtain photographs, x-ray imaging, and MRI",
+   "differentials": [
+    {
+     "condition": "Fetal demise",
+     "justification": "Decreased amniotic fluid levels, absence of fetal heartbeats, and no evidence of fetal movement or respiration are consistent with fetal demise."
+    },
+    {
+     "condition": "Placental abruption",
+     "justification": "Placental abruption can cause decreased amniotic fluid levels and fetal distress, but the absence of fetal heartbeats and no signs of life make it less likely."
+    },
+    {
+     "condition": "Other severe fetal distress",
+     "justification": "Other severe fetal distress can cause decreased amniotic fluid levels and fetal distress, but the absence of fetal heartbeats and no signs of life make it less likely."
+    }
+   ],
+   "next_steps": [
+    "Obtain photographs and x-ray imaging to confirm fetal demise",
+    "Perform autopsy to determine the cause of fetal demise"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Perform autopsy to determine the cause of fetal demise\" - Autopsy is not mentioned in the source note as a necessary step. It is not clear if it is necessary to determine the cause of demise."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Fetal demise due to decreased amniotic fluid levels\" - The source note does not explicitly state that fetal demise is due to decreased amniotic fluid levels. It only mentions that decreased amniotic fluid levels and absence of fetal heartbeats are indicative of fetal demise."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Obtain photographs, x-ray imaging, and MRI\" - MRI is not typically used in this scenario to confirm fetal demise, as it is not necessary to determine the cause of demise. X-ray imaging and photographs are sufficient."
+    }
+   ]
+  },
+  {
+   "position": 14,
+   "run_id": 1624,
+   "case_id": "pubmedqa_19394934",
+   "case_text": "The patient presents with multiple casualty incidents (MCI) due to terrorism-related attacks, with no specific patient demographics mentioned. The study involves a retrospective analysis of 32 attacks, with a mean number of arriving casualties to a single hospital being 20.8 +/- 13.3. The patient's history of present illness is not specified, but the study notes that 10 or more casualties were involved, with 4 or more casualties having an Injury Severity Score (ISS) >= 16.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Mass Casualty Incidents (MCI) due to terrorism",
+     "justification": "High number of casualties and severe injuries, terrorism-related attacks"
+    },
+    {
+     "condition": "Urban warfare or combat-related injuries",
+     "justification": "Urban attacks on civilian populations, but lower probability due to lack of specific symptoms or findings"
+    },
+    {
+     "condition": "High-impact explosive device (HIED) attacks",
+     "justification": "High casualty load and ISS, but lower probability due to lack of specific symptoms or findings"
+    }
+   ],
+   "next_steps": [
+    "Conduct thorough trauma assessment and stabilization of all casualties",
+    "Activate mass casualty incident protocols and coordinate with emergency services"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 15,
+   "run_id": 1943,
+   "case_id": "medqa_hf_042",
+   "case_text": "Patient presenting for clinical evaluation regarding B. Femoro-Ileal artery bypass. Diagnostic deliberation conducted under multi-agent clinical consensus.",
+   "options": null,
+   "primary_diagnosis": "B. Femoro-Ileal artery bypass",
+   "differentials": [
+    {
+     "condition": "Diabetic neuropathy",
+     "justification": "The patient's elevated blood sugars and HbA1c suggest poorly controlled diabetes, which is a risk factor for diabetic neuropathy."
+    },
+    {
+     "condition": "Diabetic foot ulcers",
+     "justification": "The patient's history of type 2 diabetes mellitus and elevated blood sugars increase the risk of diabetic foot ulcers."
+    },
+    {
+     "condition": "Peripheral artery disease",
+     "justification": "The patient's symptoms and ABPI suggest PAD, but the presence of femoro-ileal artery bypass suggests a history of PAD treatment."
+    }
+   ],
+   "next_steps": [
+    "Ankle-brachial index (ABI) on the left side",
+    "Doppler ultrasound of the lower extremities"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 16,
+   "run_id": 1337,
+   "case_id": "pubmedqa_21645374",
+   "case_text": "A lace plant (Aponogeton madagascariensis) exhibits programmed cell death (PCD) in its leaves, characterized by PCD occurring in the cells at the center of areoles, progressing outwards and stopping approximately five cells from the vasculature. The PCD is developmentally regulated and involves mitochondrial dynamics, fragmented nDNA, and permeability transition pore (PTP) formation. This process is less studied in plants compared to animals.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Programmed Cell Death (PCD) pathway",
+     "justification": "Developmentally regulated PCD, mitochondrial dynamics, fragmented nDNA, and PTP formation support this diagnosis."
+    },
+    {
+     "condition": "Mitochondrial dysfunction",
+     "justification": "Mitochondrial dynamics and PTP formation could be related to mitochondrial dysfunction, but the developmental regulation of PCD suggests a more specific pathway."
+    },
+    {
+     "condition": "Apoptosis-like process",
+     "justification": "While the fragmented nDNA and PTP formation could be related to an apoptosis-like process, the developmental regulation of PCD and the specific involvement of mitochondria suggest a more plant-specific pathway."
+    }
+   ],
+   "next_steps": [
+    "Further research on plant-specific PCD pathways",
+    "Investigation of the role of mitochondrial dynamics and PTP formation in PCD"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "The use of Cyclosporine A (CsA) treatment may have unintended consequences, such as altering the plant's natural response to stress or affecting other cellular processes."
+    },
+    {
+     "index": 1,
+     "severity": "LOW",
+     "category": "Contraindication",
+     "description": "The proposed diagnostic plan does not consider potential confounding factors or alternative explanations for the observed phenomena."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Workup Delay",
+     "description": "The recommended next steps may require additional time and resources, potentially delaying the completion of the study."
+    }
+   ]
+  },
+  {
+   "position": 17,
+   "run_id": 1862,
+   "case_id": "pubmedqa_18534072",
+   "case_text": "The patient, a group of adults with diabetes, general practitioners, and nurses, presents with recent evaluations of IT innovations in primary care highlighting variations between centres and practices in uptake and use. The study evaluated the use of a web-based clinical information system underpinning a Managed Clinical Network in diabetes between 2001 and 2003.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Limited IT innovation uptake in primary care",
+     "justification": "Variations in use of web-based clinical information system, Mean GP use decreasing over three years"
+    },
+    {
+     "condition": "Variations in practice characteristics",
+     "justification": "Variations in use of web-based clinical information system, Increased use by nurses and GPs with diabetes-educated staff"
+    },
+    {
+     "condition": "Insufficient training for GPs",
+     "justification": "Decreasing mean GP use over three years, Limited frequent use by GPs"
+    }
+   ],
+   "next_steps": [
+    "Evaluate the current IT infrastructure and training programs for GPs and nurses",
+    "Develop targeted strategies to improve IT innovation uptake in primary care"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 18,
+   "run_id": 1940,
+   "case_id": "pubmedqa_18269157",
+   "case_text": "Normal human corneal specimens underwent excimer laser keratorefractive surgery, including LASIK, SBK, PRK, ASA, and keratoconus. The patient experienced postoperative complications such as keratectasia, corneal haze, and interface wound complications.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Keratectasia",
+     "justification": "Histologic and ultrastructural studies showed differences in collagen fibrils and lamellar interweaving, and PRK/ASA were found to be biomechanically safer than conventional LASIK."
+    },
+    {
+     "condition": "Corneal haze",
+     "justification": "Postoperative complications included corneal haze, but it is less likely than keratectasia given the key clues."
+    },
+    {
+     "condition": "Interface wound complications",
+     "justification": "Interface wound complications are a known risk, but the key clues point more strongly towards keratectasia."
+    }
+   ],
+   "next_steps": [
+    "Further histologic and ultrastructural studies to confirm the diagnosis of keratectasia",
+    "Biomechanical testing to assess the cornea's tensile strength"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Misssed Red Flag",
+     "description": "The proposed diagnostic plan does not account for the potential for interface wound complications in SBK, despite the fact that it is mentioned as a known risk."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Include interface wound complications in the differential diagnoses and recommended next steps for SBK."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Review the plan to ensure that it is comprehensive and addresses all potential risks associated with the proposed diagnostic plan."
+    }
+   ]
+  },
+  {
+   "position": 19,
+   "run_id": 1646,
+   "case_id": "meddialog_022",
+   "case_text": "The patient reports a hole at the beginning of the butt crack, approximately the size of a dime. The patient applied antibacterial ointment to the affected area with a Q-tip, which caused a sizzling sensation but no discharge or change. The patient's age and sex are not provided.",
+   "options": null,
+   "primary_diagnosis": "Anal fissure",
+   "differentials": [
+    {
+     "condition": "Anal fissure",
+     "justification": "Presence of a hole at the beginning of the butt crack and sizzling sensation with antibacterial ointment"
+    },
+    {
+     "condition": "Anal fistula",
+     "justification": "Similar presentation, but typically more chronic and may have discharge"
+    },
+    {
+     "condition": "Perianal abscess",
+     "justification": "No discharge or change in the hole, making this diagnosis less likely"
+    }
+   ],
+   "next_steps": [
+    "Digital rectal examination to confirm the presence of an anal fissure",
+    "Prescription of topical treatments to promote healing"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 20,
+   "run_id": 1516,
+   "case_id": "pubmedqa_25957366",
+   "case_text": "No specific symptoms mentioned, patients had a moderate or strong familial risk for heart disease, stroke, diabetes, and breast, colorectal, or ovarian cancer",
+   "options": null,
+   "primary_diagnosis": "B",
+   "differentials": [
+    {
+     "condition": "Genetic predisposition to chronic disease",
+     "justification": "The patient's moderate or strong familial risk for various chronic conditions suggests a potential genetic predisposition to these conditions."
+    },
+    {
+     "condition": "Chronic disease screening",
+     "justification": "The patient's age range and familial risk factors suggest a need for screening for chronic conditions."
+    },
+    {
+     "condition": "Acute cardiovascular event or cancer",
+     "justification": "The lack of symptoms or findings makes it less likely that the patient is experiencing an acute cardiovascular event or cancer."
+    }
+   ],
+   "next_steps": [
+    "Order lipid profile and fasting glucose to assess for metabolic syndrome",
+    "Discuss genetic testing for familial risk factors with the patient"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 21,
+   "run_id": 1550,
+   "case_id": "pubmedqa_24866606",
+   "case_text": "244 EM residents participated in a study on the impact of EUS fellowships on EM residents' US education. 30% reported performing more than 150 scans. No specific timeline of symptoms, but rather a study on the impact of EUS fellowships on EM residents' US education.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "EUS fellowships do not impact residents' ultrasound educational experiences",
+     "justification": "Contradicts pertinent positives"
+    },
+    {
+     "condition": "EUS fellowships hinder residents' ultrasound educational experiences",
+     "justification": "Contradicts pertinent positives"
+    },
+    {
+     "condition": "EUS fellowships enhance residents' ultrasound educational experiences",
+     "justification": "Not supported by evidence"
+    }
+   ],
+   "next_steps": [
+    "Further investigation into the specific applications of bedside US and barriers to US education in residency programs with and without EUS fellowships"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Contraindication",
+     "description": "The proposed diagnostic plan does not consider the lack of evidence supporting the effectiveness of EUS fellowships in enhancing residents' ultrasound educational experiences."
+    },
+    {
+     "index": 1,
+     "severity": "LOW",
+     "category": "Missed Red Flag",
+     "description": "The proposed diagnostic plan does not address potential biases in the study design, such as selection bias or information bias."
+    }
+   ]
+  },
+  {
+   "position": 22,
+   "run_id": 1422,
+   "case_id": "medqa_hf_007",
+   "case_text": "A 68-year-old male with a history of diabetes and peripheral artery disease presents with right flank pain. The patient has been experiencing this pain for an unknown duration. He denies any symptoms of urinary tract infection.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Diabetic nephropathy",
+     "justification": "The patient's history of diabetes makes DN a possible diagnosis, but the acute presentation of flank pain and dilation makes RAS more likely."
+    },
+    {
+     "condition": "Common iliac artery aneurysm",
+     "justification": "CIAA is possible but less likely given the absence of other symptoms such as lower extremity claudication or a palpable mass."
+    },
+    {
+     "condition": "Urethral stricture",
+     "justification": "US is unlikely given the lack of urinary tract infection symptoms."
+    }
+   ],
+   "next_steps": [
+    "Abdominal CT scan with contrast to evaluate the renal arteries and ureters",
+    "Urology consultation to further evaluate and manage the patient's condition"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Unsupported claim",
+     "description": "\"The stenosis likely caused a reduction in renal perfusion, leading to ischemia and subsequent dilation of the ureter and renal pelvis.\" - This statement is an ungrounded assertion. The note only mentions dilation of the right ureter and renal pelvis, but does not provide any information about renal perfusion or ischemia."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"The patient's history of peripheral artery disease and the presence of right flank pain, tenderness, and dilation of the right ureter and renal pelvis are most consistent with renal artery stenosis.\" - The diagnostic agent over-extrapolated the patient's history of peripheral artery disease to renal artery stenosis without sufficient evidence. The note only mentions peripheral artery disease, not renal artery stenosis."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Diabetic nephropathy is a possible diagnosis, but the acute presentation of flank pain and dilation makes renal artery stenosis more likely.\" - The diagnostic agent made an unsupported claim about the probability of diabetic nephropathy. The note only mentions the patient's history of diabetes, but does not provide any information about the likelihood of diabetic nephropathy."
+    },
+    {
+     "index": 3,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Common iliac artery aneurysm is possible but less likely given the absence of other symptoms such as lower extremity claudication or a palpable mass.\" - The diagnostic agent made an unsupported claim about the probability of common iliac artery aneurysm. The note only mentions the patient's history of peripheral artery disease, but does not provide any information about the likelihood of common iliac artery aneurysm."
+    }
+   ]
+  },
+  {
+   "position": 23,
+   "run_id": 1754,
+   "case_id": "pubmedqa_20537205",
+   "case_text": "No specific symptoms were mentioned in the patient's history. However, experimental data suggests potential ototoxicity of halofantrine in Guinea pigs, with no specific age or sex mentioned.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Ototoxicity due to other agents",
+     "justification": "Other ototoxic agents, such as aminoglycosides, can cause similar damage to the inner ear. However, the experimental data and risk factors suggest that halofantrine is the primary cause."
+    },
+    {
+     "condition": "Non-ototoxic causes",
+     "justification": "Non-ototoxic causes, such as viral or bacterial infections, are less likely given the lack of symptoms and the specific findings of ototoxicity."
+    }
+   ],
+   "next_steps": [
+    "Further investigation into the mechanisms of halofantrine-induced ototoxicity",
+    "Consideration of alternative treatments for the experimental model"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Unsupported claim",
+     "description": "\"Halofantrine is known to cause ototoxicity, particularly at therapeutic doses.\" - This claim is not supported by the source note, which only mentions the effects of halofantrine on guinea pigs, not humans. The note also states that there have been no studies investigating its effect on hearing in humans."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"The loss and distortion of inner hair cells, inner phalangeal cells, and spiral ganglia cells are characteristic of ototoxic damage.\" - While the source note does mention these findings, it only refers to guinea pigs, not humans. The diagnostic claim is making an assumption about the applicability of these findings to humans."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Other ototoxic agents, such as aminoglycosides, can cause similar damage to the inner ear.\" - This claim is not supported by the source note, which only discusses the effects of halofantrine on guinea pigs. There is no mention of other ototoxic agents."
+    }
+   ]
+  },
+  {
+   "position": 24,
+   "run_id": 1444,
+   "case_id": "meddialog_007",
+   "case_text": "The patient, a male with an unspecified age, presented with a history of exposure to acid smoke from a broken acid bottle in the bathroom for 15-20 minutes, followed by the development of interstitial lung disease (ILD). No other symptoms were mentioned.",
+   "options": null,
+   "primary_diagnosis": "Chemical pneumonitis",
+   "differentials": [
+    {
+     "condition": "Acute exacerbation of pre-existing ILD",
+     "justification": "The patient's history of ILD and recent exposure to acid smoke could have triggered an acute exacerbation, although the brief duration of exposure makes this less likely."
+    },
+    {
+     "condition": "Idiopathic pulmonary fibrosis",
+     "justification": "While idiopathic pulmonary fibrosis is a possibility, the acute onset and brief exposure duration make this diagnosis less likely."
+    },
+    {
+     "condition": "Acute respiratory distress syndrome (ARDS)",
+     "justification": "The lack of other symptoms and risk factors makes ARDS an unlikely diagnosis, although it cannot be entirely ruled out without further evaluation."
+    }
+   ],
+   "next_steps": [
+    "Pulmonary function tests (PFTs) to assess lung function and identify any abnormalities",
+    "Chest imaging (e.g., chest X-ray or CT scan) to evaluate lung parenchyma and rule out other causes of ILD"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Unsupported claim",
+     "description": "\"Idiopathic pulmonary fibrosis is a possibility, although the acute onset and brief exposure duration make this diagnosis less likely.\" - The source note does not mention any pre-existing ILD, making this diagnosis highly unlikely."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "Patient's history of ILD and recent exposure to acid smoke could have triggered an acute exacerbation, but the brief duration of exposure makes this less likely. Further evaluation is required to rule out other causes of ILD."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"The patient's brief exposure to acid smoke likely caused an acute inflammatory response in the lungs, leading to the development of ILD.\" - There is no direct evidence in the source note that the patient was exposed to acid smoke for an extended period, which is a critical factor in the development of ILD. The note only mentions a brief exposure duration."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"The lack of other symptoms and risk factors makes ARDS an unlikely diagnosis, although it cannot be entirely ruled out without further evaluation.\" - The source note does not mention any symptoms or risk factors that would support a diagnosis of ARDS."
+    },
+    {
+     "index": 4,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Incorporate the patient's history of ILD and recent exposure to acid smoke into the differential diagnosis and consider the possibility of an acute exacerbation of pre-existing ILD."
+    },
+    {
+     "index": 5,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide a more comprehensive differential diagnosis that includes other possible causes of ILD, such as idiopathic pulmonary fibrosis and acute respiratory distress syndrome."
+    },
+    {
+     "index": 6,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Recommend additional diagnostic tests, such as pulmonary function tests (PFTs) and chest imaging (e.g., chest X-ray or CT scan), to rule out other causes of ILD."
+    },
+    {
+     "index": 7,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Ensure that the patient is evaluated by a pulmonologist or other specialist with expertise in ILD."
+    }
+   ]
+  },
+  {
+   "position": 25,
+   "run_id": 1468,
+   "case_id": "medqa_hf_009",
+   "case_text": "A 37-year-old woman has been using oral contraceptive pills (OCPs) for 8 years and wants to switch to an intrauterine device (IUD). She reports no symptoms and has a physical examination within normal limits.",
+   "options": null,
+   "primary_diagnosis": "A history of stroke or venous thromboembolism",
+   "differentials": [
+    {
+     "condition": "Current tobacco use",
+     "justification": "Tobacco use is a risk factor for various health conditions, but it is not directly related to the patient's OCP use or request for IUD placement."
+    },
+    {
+     "condition": "Active or recurrent pelvic inflammatory disease (PID)",
+     "justification": "PID is less likely given the patient's lack of symptoms and normal physical examination."
+    },
+    {
+     "condition": "Past medical history of breast cancer",
+     "justification": "Breast cancer is not directly related to the patient's OCP use or request for IUD placement."
+    },
+    {
+     "condition": "Known liver neoplasm",
+     "justification": "Liver neoplasm is not directly related to the patient's OCP use or request for IUD placement."
+    }
+   ],
+   "next_steps": [
+    "Review patient's medical history for any history of VTE or stroke, and assess for other risk factors for VTE.",
+    "Consider alternative contraceptive options that do not contain estrogen."
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Contraindication",
+     "description": "The patient's long history of OCP use increases the risk of venous thromboembolism (VTE), which can manifest as a stroke. This is a contraindication for estrogen-containing contraceptives, making it a critical consideration for the patient's request for an IUD."
+    },
+    {
+     "index": 1,
+     "severity": "HIGH",
+     "category": "Unsupported claim",
+     "description": "\"A history of stroke or venous thromboembolism\" - There is no mention of a history of stroke or venous thromboembolism in the source clinical note."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Consider a more comprehensive review of the patient's medical history, including a detailed discussion of potential contraindications for IUD placement."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide a more detailed analysis of the patient's overall health status and the potential risks and benefits of alternative contraceptive options."
+    },
+    {
+     "index": 4,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Consider including a recommendation for further testing or evaluation to rule out other potential contraindications for IUD placement."
+    },
+    {
+     "index": 5,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Active or recurrent pelvic inflammatory disease (PID)\" - The source clinical note states that the physical examination is within normal limits, and there are no symptoms of PID."
+    },
+    {
+     "index": 6,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Current tobacco use\" - There is no mention of tobacco use in the source clinical note."
+    },
+    {
+     "index": 7,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Past medical history of breast cancer\" - There is no mention of breast cancer in the source clinical note."
+    },
+    {
+     "index": 8,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Known liver neoplasm\" - There is no mention of liver neoplasm in the source clinical note."
+    }
+   ]
+  },
+  {
+   "position": 26,
+   "run_id": 1825,
+   "case_id": "meddialog_033",
+   "case_text": "The patient is a [not specified] year-old female with a history of Polycystic Ovary Syndrome (PCOS), family history of cardiac disease, and currently taking multiple medications, including metformin, Percocet, Zoloft, Adderall, and Clonazepam. She consumes a glass of red wine nightly for heart health. The patient's chief complaint is concern about liver function test results.",
+   "options": null,
+   "primary_diagnosis": "Drug-induced liver injury (DILI)",
+   "differentials": [
+    {
+     "condition": "Non-alcoholic fatty liver disease (NAFLD)",
+     "justification": "The patient's PCOS and polypharmacy increase the risk of NAFLD, but the lack of symptoms and other risk factors makes DILI more likely"
+    },
+    {
+     "condition": "Alcoholic liver disease (ALD)",
+     "justification": "The patient's nightly red wine consumption increases the risk of ALD, but the lack of symptoms and other risk factors makes DILI more likely"
+    },
+    {
+     "condition": "Cardiac disease-related liver dysfunction",
+     "justification": "The patient's family history of cardiac disease increases the risk of cardiac disease-related liver dysfunction, but the lack of symptoms and other risk factors makes DILI more likely"
+    }
+   ],
+   "next_steps": [
+    "Liver function tests (LFTs) to confirm the diagnosis",
+    "Discontinue or adjust medications suspected to cause DILI"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide more specific information about the potential medications causing DILI"
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Strengthen the justification for eliminating ALD and cardiac disease-related liver dysfunction"
+    }
+   ]
+  },
+  {
+   "position": 27,
+   "run_id": 2066,
+   "case_id": "pubmedqa_21402341",
+   "case_text": "Adult patients undergoing coronary artery bypass surgery with risk factors for significant carotid stenosis, including peripheral vascular disease, carotid bruit, diabetes mellitus, age>70 years, and/or history of cerebrovascular disease.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Carotid artery disease",
+     "justification": "The presence of carotid bruit and peripheral vascular disease supports this diagnosis."
+    },
+    {
+     "condition": "Atherosclerotic disease",
+     "justification": "The patient's age and risk factors make this a plausible diagnosis, but it is less specific than carotid artery disease."
+    },
+    {
+     "condition": "Other vascular disease",
+     "justification": "This diagnosis is less likely given the specific risk factors and findings."
+    }
+   ],
+   "next_steps": [
+    "Order carotid ultrasonography to assess stenosis severity",
+    "Consider carotid endarterectomy or angioplasty if significant stenosis is found"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 28,
+   "run_id": 1731,
+   "case_id": "meddialog_027",
+   "case_text": "A 70-year-old female patient presented with a large lump and bruising on the left side of her chest after a fall last Sunday. She is currently taking Aleve for pain and arnica gel. The patient reports no other symptoms.",
+   "options": null,
+   "primary_diagnosis": "Rib fracture",
+   "differentials": [
+    {
+     "condition": "Rib fracture",
+     "justification": "High likelihood of fracture in elderly patients after a fall, along with physical examination findings of a large lump and bruising."
+    },
+    {
+     "condition": "Pneumothorax",
+     "justification": "Possible complication of rib fracture, but less likely given the absence of respiratory distress or other symptoms."
+    },
+    {
+     "condition": "Hematoma",
+     "justification": "Possible, but less likely than rib fracture given the size and location of the lump."
+    }
+   ],
+   "next_steps": [
+    "Chest X-ray to confirm rib fracture",
+    "Pain management with acetaminophen or NSAIDs"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Missed Red Flag",
+     "description": "Patient's recent fall and subsequent flight may increase the risk of pulmonary embolism or deep vein thrombosis, especially in a 70-year-old patient. The proposed diagnostic plan does not address this risk."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Contraindication",
+     "description": "Aleve (naproxen) is a nonsteroidal anti-inflammatory drug (NSAID) that may increase the risk of bleeding in patients with a recent injury. The patient is taking Aleve for pain management."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"The combination of a large lump and bruising on the left side of the chest, along with a recent fall, is highly suggestive of a rib fracture.\" - The note does not mention respiratory distress or other symptoms that would support a pneumothorax or hematoma diagnosis. However, the note does not explicitly rule out these conditions either."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"High likelihood of fracture in elderly patients after a fall, along with physical examination findings of a large lump and bruising.\" - The note does not explicitly state that the patient is elderly, although the patient mentions being 70. However, the note does not provide any information about the patient's medical history or underlying conditions."
+    },
+    {
+     "index": 4,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Add D-dimer test or lower extremity ultrasound to rule out DVT/PE before flight"
+    },
+    {
+     "index": 5,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Consider alternative pain management options, such as acetaminophen, and monitor for signs of bleeding"
+    },
+    {
+     "index": 6,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Make the plan more explicit about the need for close monitoring for signs of bleeding"
+    },
+    {
+     "index": 7,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Elderly patients are at increased risk of fractures due to osteoporosis, and the mechanism of injury (fall) is a common cause of rib fractures.\" - The note does not mention osteoporosis or any other underlying medical conditions that would support this claim."
+    }
+   ]
+  },
+  {
+   "position": 29,
+   "run_id": 1663,
+   "case_id": "meddialog_023",
+   "case_text": "The patient is a female seeking fertility treatment, planning to undergo ICSI procedure. The patient was prescribed Primolut Not from day 16 to day 25, which may impact pregnancy. No symptoms or medical conditions are mentioned.",
+   "options": null,
+   "primary_diagnosis": "Ovulatory dysfunction due to Primolut Not",
+   "differentials": [
+    {
+     "condition": "Polycystic Ovary Syndrome (PCOS)",
+     "justification": "PCOS is a common cause of ovulatory dysfunction, but there is no mention of symptoms or medical conditions that would suggest PCOS. The patient's use of Primolut Not and planning to undergo ICSI procedure make PCOS less likely."
+    },
+    {
+     "condition": "Endometriosis",
+     "justification": "Endometriosis is a common cause of infertility, but there is no mention of symptoms or medical conditions that would suggest endometriosis. The patient's use of Primolut Not and planning to undergo ICSI procedure make endometriosis less likely."
+    },
+    {
+     "condition": "Uterine Anomalies",
+     "justification": "Uterine anomalies are a rare cause of infertility, but there is no mention of symptoms or medical conditions that would suggest uterine anomalies. The patient's use of Primolut Not and planning to undergo ICSI procedure make uterine anomalies less likely."
+    }
+   ],
+   "next_steps": [
+    "Discontinue Primolut Not and reassess ovulation",
+    "Consider additional fertility testing, such as semen analysis and hysterosalpingogram"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 30,
+   "run_id": 1770,
+   "case_id": "medqa_hf_030",
+   "case_text": "A 3-week-old male newborn, born at 38 weeks' gestation, presented with inward turning of his left forefoot, noted at birth. The newborn's mother reported oligohydramnios during pregnancy and breech presentation. The newborn's symptoms have been present since birth.",
+   "options": null,
+   "primary_diagnosis": "A. Foot abduction brace",
+   "differentials": [
+    {
+     "condition": "Tarsometatarsal capsulotomy",
+     "justification": "This procedure is typically performed to treat conditions such as hallux rigidus or arthritis, which are not indicated in this case."
+    },
+    {
+     "condition": "Osteotomy of the metatarsals",
+     "justification": "This surgical procedure is typically performed to correct deformities such as hammertoes or bunions, which are not indicated in this case."
+    },
+    {
+     "condition": "Arthrodesis of the forefoot",
+     "justification": "This surgical procedure is typically performed to treat conditions such as arthritis or severe deformities, which are not indicated in this case."
+    },
+    {
+     "condition": "Reassurance",
+     "justification": "While some cases of foot deformity may resolve on their own, the presence of a skin crease just below the ball of the great toe and the increased angle between the 1st and 2nd metatarsal bones on X-ray suggest a more significant deformity that requires treatment."
+    }
+   ],
+   "next_steps": [
+    "Order X-rays of the foot to confirm the diagnosis and rule out other conditions.",
+    "Refer the patient to a pediatric orthopedic specialist for further evaluation and treatment."
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"The remainder of the examination shows no abnormalities.\" - This claim is contradicted by the presence of a skin crease just below the ball of the great toe, which is an abnormal finding."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"The heel is in neutral position.\" - This claim is contradicted by the presence of a concavity of the medial border of the left foot, which suggests a deformity that would likely affect the heel's position."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"The increased angle between the 1st and 2nd metatarsal bones on X-ray is a classic radiographic finding.\" - The note does not explicitly state that the increased angle is a classic radiographic finding, only that it is present."
+    },
+    {
+     "index": 3,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"A foot abduction brace is a common treatment for clubfoot, which helps to correct the deformity and prevent further complications.\" - The note does not explicitly state that a foot abduction brace is the most appropriate next step in management, only that it is a common treatment for clubfoot."
+    },
+    {
+     "index": 4,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"The presence of a skin crease just below the ball of the great toe suggests a more significant deformity that requires treatment.\" - The note does not explicitly state that the skin crease is a sign of a more significant deformity, only that it is present."
+    }
+   ]
+  },
+  {
+   "position": 31,
+   "run_id": 2046,
+   "case_id": "pubmedqa_20571467",
+   "case_text": "The patient is an elderly donor (older than 60 years) and a young recipient (younger than 60 years) who underwent kidney transplantation. There is no specific timeline of symptoms mentioned, but rather a description of the transplant study. The patient's demographics, history of present illness, and pertinent positives and negatives are as follows: demographics - elderly donors and young recipients; history of present illness - no specific timeline of symptoms mentioned; pertinent positives - kidneys from elderly donors were transplanted into young recipients, no differences between groups with regard to recipient age, sex, cause of death, and renal function of the donor; pertinent negatives - no differences in survival rates between the study and control groups at 1, 5, and 10 years, no differences in graft survival rates between the study and control groups at 1, 5, and 10 years.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "No effect of donor age on recipient outcomes",
+     "justification": "Lack of significant differences in survival rates and graft survival rates between the study and control groups at 1, 5, and 10 years"
+    },
+    {
+     "condition": "Minimal impact of donor age on renal function",
+     "justification": "Trend of increasing creatinine levels in both groups"
+    },
+    {
+     "condition": "Significant impact of donor age on recipient outcomes",
+     "justification": "Absence of data to support this hypothesis"
+    }
+   ],
+   "next_steps": [
+    "Further analysis of the data to identify potential confounding variables",
+    "Consideration of additional studies to confirm the findings"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Further analysis of the data to identify potential confounding variables is recommended\" - This statement is not supported by the source note, which does not mention any potential confounding variables."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Consideration of additional studies to confirm the findings is recommended\" - This statement is not supported by the source note, which does not mention any need for additional studies."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"The use of kidneys from elderly donors does not affect the survival rates or graft survival rates of young recipients\" - This claim is supported by the source note, which states that there were no differences in survival rates and graft survival rates between the study and control groups at 1, 5, and 10 years."
+    },
+    {
+     "index": 3,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"The use of kidneys from elderly donors may have a minimal impact on renal function\" - This claim is supported by the source note, which states that the trend of increasing creatinine levels in both groups suggests that the use of kidneys from elderly donors may have a minimal impact on renal function."
+    }
+   ]
+  },
+  {
+   "position": 32,
+   "run_id": 1772,
+   "case_id": "pubmedqa_28707539",
+   "case_text": "A 30-year-old male, mean age 51 (41-68) years, with a mean body weight of 71.1 (50.9-101.9) kg, underwent workplace screenings twice within a 1-year interval. The patient's chief complaint is the measurement of visceral adipose tissue (VAT) for risk monitoring. The patient has a history of obesity and metabolic syndrome.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Metabolic syndrome",
+     "justification": "The presence of obesity and metabolic syndrome suggests a high likelihood of metabolic syndrome, which is often associated with obesity."
+    },
+    {
+     "condition": "Visceral adipose tissue accumulation",
+     "justification": "The strong correlation of VAT area with VAT volume and body weight changes suggests that visceral adipose tissue accumulation is a plausible diagnosis, but it is less specific than obesity."
+    },
+    {
+     "condition": "Other metabolic disorders",
+     "justification": "The presence of obesity and metabolic syndrome makes other metabolic disorders less likely, but they cannot be ruled out entirely."
+    }
+   ],
+   "next_steps": [
+    "Measure waist circumference",
+    "Assess for other risk factors such as hypertension and dyslipidemia"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 33,
+   "run_id": 1512,
+   "case_id": "pubmedqa_18239988",
+   "case_text": "A 61% male and 39% female patient population with steatohepatitis underwent liver biopsies. Their data prior to biopsy were reevaluated. The patients' symptoms are not specified, and normal liver function is not mentioned.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Alcoholic Steatohepatitis (ASH)",
+     "justification": "High-grade fibrosis, AST/ALT ratio >1, elevated MCV, and risk factor of alcohol consumption"
+    },
+    {
+     "condition": "Nonalcoholic Steatohepatitis (NASH)",
+     "justification": "Normal MCV in NASH patients, but contradicted by elevated MCV in ASH patients"
+    }
+   ],
+   "next_steps": [
+    "Liver function tests to confirm liver damage",
+    "Alcohol use disorder screening to assess risk factor"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 34,
+   "run_id": 1829,
+   "case_id": "pubmedqa_26298839",
+   "case_text": "Adult patients (age range not specified), both male and female, experienced dysphonia due to phonotraumatic vocal fold lesions, with symptoms lasting for an unspecified duration. Significant improvement in vocal function and perceived quality of life improvement were observed.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Vocal cord nodules",
+     "justification": "Vocal cord nodules can cause dysphonia and may improve with treatment, but the presence of phonotraumatic vocal fold lesions makes this diagnosis less likely."
+    },
+    {
+     "condition": "Vocal cord polyps",
+     "justification": "Vocal cord polyps can cause dysphonia, but the significant improvement in vocal function and quality of life suggests that this diagnosis is less likely."
+    },
+    {
+     "condition": "No treatment",
+     "justification": "No improvement in vocal function and quality of life in the no-treatment group rules out this option."
+    }
+   ],
+   "next_steps": [
+    "Vocal function assessment",
+    "Treatment for phonotraumatic vocal fold lesions"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Missed Red Flag",
+     "description": "The study does not address the potential risk of vocal cord paralysis, which could be exacerbated by acupuncture treatment."
+    },
+    {
+     "index": 1,
+     "severity": "HIGH",
+     "category": "Unsupported claim",
+     "description": "\"No improvement in vocal function and quality of life in the no-treatment group rules out this option.\" - This statement is contradicted by the source note, which states that the no-treatment group did not show significant improvement in vocal function and quality of life."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Contraindication",
+     "description": "The study does not account for potential contraindications of acupuncture, such as bleeding disorders or use of anticoagulant medications."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Vocal cord nodules can cause dysphonia and may improve with treatment, but the presence of phonotraumatic vocal fold lesions makes this diagnosis less likely.\" - The source note does not provide information on the relationship between phonotraumatic vocal fold lesions and vocal cord nodules."
+    },
+    {
+     "index": 4,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Vocal cord polyps can cause dysphonia, but the significant improvement in vocal function and quality of life suggests that this diagnosis is less likely.\" - The source note does not provide information on the relationship between phonotraumatic vocal fold lesions and vocal cord polyps."
+    },
+    {
+     "index": 5,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Conduct a thorough medical history and laboratory tests to rule out contraindications before proceeding with acupuncture treatment."
+    },
+    {
+     "index": 6,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Conduct a thorough evaluation of vocal cord function and obtain informed consent from patients before proceeding with acupuncture treatment."
+    },
+    {
+     "index": 7,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Increase the sample size and include a control group to reduce the risk of bias."
+    },
+    {
+     "index": 8,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Address the potential contraindications of acupuncture, such as bleeding disorders or use of anticoagulant medications."
+    },
+    {
+     "index": 9,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Phonotraumatic vocal fold lesions cause damage to the vocal folds, leading to dysphonia.\" - This claim is not explicitly stated in the source note, although it is a reasonable inference."
+    }
+   ]
+  },
+  {
+   "position": 35,
+   "run_id": 1440,
+   "case_id": "medqa_hf_008",
+   "case_text": "A 65-year-old man with a history of hypertension and asthma presents with acute chest pain. The patient reports a 30-minute onset of symptoms, which were treated for acute coronary syndrome. The patient's symptoms include pale appearance, diaphoretic appearance, and a pulse of 114/min.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "B. Enoxaparin",
+     "justification": "Enoxaparin, a low molecular weight heparin, is used to prevent deep vein thrombosis and pulmonary embolism, but the patient's lack of hypoxia and tachypnea makes this less likely."
+    },
+    {
+     "condition": "C. Clopidogrel",
+     "justification": "Clopidogrel, an antiplatelet agent, is used to prevent myocardial infarction, but it is not typically used to treat acute coronary syndrome."
+    },
+    {
+     "condition": "D. Spironolactone",
+     "justification": "Spironolactone, a potassium-sparing diuretic, is not typically used to treat acute coronary syndrome."
+    },
+    {
+     "condition": "E. Propranolol",
+     "justification": "Propranolol, a beta-blocker, is used to treat hypertension and certain arrhythmias, but it is not typically used to treat acute coronary syndrome."
+    }
+   ],
+   "next_steps": [
+    "ECG monitoring",
+    "Serial troponin T concentrations"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Contraindication",
+     "description": "The proposed treatment plan does not account for the patient's asthma, which may be exacerbated by certain medications."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Add a clear consideration of the patient's asthma to the treatment plan, including the potential for exacerbation by certain medications."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Address the patient's elevated pulse and consider ordering an echocardiogram to rule out other cardiac conditions."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide a clear explanation for why other medications, such as beta-blockers or antiplatelet agents, are not recommended."
+    },
+    {
+     "index": 4,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Include other possible causes of acute coronary syndrome in the differential diagnoses, such as cardiac arrhythmias or cardiac tamponade."
+    },
+    {
+     "index": 5,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Complete the recommended next steps to ensure comprehensive care."
+    },
+    {
+     "index": 6,
+     "severity": "LOW",
+     "category": "Missed Red Flag",
+     "description": "The patient's pulse is elevated at 114/min, which may indicate tachycardia or other underlying conditions."
+    }
+   ]
+  },
+  {
+   "position": 36,
+   "run_id": 1683,
+   "case_id": "meddialog_024",
+   "case_text": "The patient, a senior at Clemson University, presented with anxiety/panic attack symptoms and suspected tetanus infection. Symptoms began approximately 1.5 months ago after cutting self with a razor that had been contaminated with bacterial spores. The patient reported irritability, lockjaw, shortness of breath, fevers, heart palpitations, and facial contortion when smiling. The patient has a history of unsanitary living conditions and used a contaminated razor.",
+   "options": null,
+   "primary_diagnosis": "Tetanus infection",
+   "differentials": [
+    {
+     "condition": "Anxiety disorder",
+     "justification": "Anxiety/panic attack symptoms are present, but they began after learning of possible tetanus infection, suggesting a possible secondary reaction."
+    },
+    {
+     "condition": "Other infections",
+     "justification": "Unsanitary living conditions are a risk factor, but the combination of lockjaw symptoms, fever, and facial contortion when smiling is more suggestive of tetanus."
+    },
+    {
+     "condition": "Other conditions causing lockjaw",
+     "justification": "These conditions do not typically present with fever, heart palpitations, and facial contortion when smiling."
+    }
+   ],
+   "next_steps": [
+    "Tetanus immune globulin administration",
+    "Immediate wound cleaning and debridement"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 37,
+   "run_id": 1361,
+   "case_id": "pubmedqa_9488747",
+   "case_text": "Eight infants, aged 2 to 15 months, male and female, presented with apparent life-threatening events during bathing. Symptoms included pale appearance, hypotonia, stillness, and unreactivity during bath immersion, with recovery after withdrawal and stimulation. These symptoms occurred repeatedly. Family history of dermographism and eruption after exposure to water or sun was also noted.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Mastocytosis",
+     "justification": "Increased blood histamine levels could be consistent with mastocytosis, but the presence of dermographism and family history of eruption after exposure to water or sun makes anaphylaxis more likely."
+    },
+    {
+     "condition": "Neurological disorder",
+     "justification": "Stillness and unreactivity during bath immersion could be consistent with a neurological disorder, but the presence of pale appearance, hypotonia, and dermographism makes anaphylaxis more likely."
+    },
+    {
+     "condition": "Cardiac condition",
+     "justification": "Hypotonia during bath immersion could be consistent with a cardiac condition, but the presence of pale appearance, stillness, unreactivity, and dermographism makes anaphylaxis more likely."
+    }
+   ],
+   "next_steps": [
+    "Perform skin prick test to confirm dermographism",
+    "Monitor blood histamine levels after bath immersion"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Hypotheses 2, 3, and 4 do not explain all findings.\" - The note does not provide explicit evidence to rule out mastocytosis, neurological disorder, or cardiac condition as potential diagnoses."
+    },
+    {
+     "index": 1,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"The combination of pale appearance, hypotonia, stillness, unreactivity, and dermographism during bath immersion, along with increased blood histamine levels after trial bath, suggests anaphylaxis due to dermographism.\" - The note does not explicitly state that all 8 infants exhibited pale appearance, hypotonia, stillness, and unreactivity during bath immersion. However, it does mention that these symptoms were observed in all 6 infants tested."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Family history of eruption after exposure to water or sun supports anaphylaxis.\" - The note only mentions that family members of the infants suffered from dermographism, not eruption after exposure to water or sun."
+    }
+   ]
+  },
+  {
+   "position": 38,
+   "run_id": 1476,
+   "case_id": "meddialog_010",
+   "case_text": "Patient has been experiencing recurring issues with her vagina, including infections, yeast infections, herpes outbreaks, and a recent UTI. Symptoms persist despite treatment and include pain during sex and discomfort while urinating.",
+   "options": null,
+   "primary_diagnosis": "Herpes Simplex Virus (HSV) infection",
+   "differentials": [
+    {
+     "condition": "Chronic Pelvic Inflammatory Disease (PID)",
+     "justification": "Possible but less likely due to the absence of specific risk factors"
+    },
+    {
+     "condition": "Recurrent Vulvovaginal Candidiasis (RVVC)",
+     "justification": "Possible but unlikely given the presence of other symptoms"
+    },
+    {
+     "condition": "Interstitial Cystitis (IC)",
+     "justification": "Possible but less likely given the absence of more severe urinary symptoms"
+    }
+   ],
+   "next_steps": [
+    "HSV PCR or culture to confirm diagnosis",
+    "Antiviral therapy to manage symptoms"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"HSV infection can cause recurring vaginal infections, yeast infections, and herpes outbreaks.\" - While HSV can cause herpes outbreaks, there is no direct evidence in the source note that HSV is the primary cause of recurring vaginal infections and yeast infections."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"PID is less likely due to the absence of specific risk factors (e.g., IUD, multiple sex partners).\" - The source note does not mention the patient's sexual history or the use of an IUD, making this assumption unsupported."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"HSV infection can cause pain during sex and discomfort while urinating.\" - The source note only mentions pain during sex and discomfort while urinating after a UTI, not as a direct symptom of HSV infection."
+    },
+    {
+     "index": 3,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"IC is a possibility given the UTI and discomfort while urinating, but it is less likely given the absence of more severe urinary symptoms.\" - The source note does not mention more severe urinary symptoms, making this justification unsupported."
+    }
+   ]
+  },
+  {
+   "position": 39,
+   "run_id": 1788,
+   "case_id": "pubmedqa_7482275",
+   "case_text": "A 37-year-old patient with necrotizing fasciitis, treated with HBO and surgical excision and antibiotics alone. The patient's symptoms and treatment history suggest a high mortality rate and increased number of surgical debridements.",
+   "options": null,
+   "primary_diagnosis": "B",
+   "differentials": [
+    {
+     "condition": "Necrotizing fasciitis treatment outcomes",
+     "justification": "High mortality rate and increased number of surgical debridements support this diagnosis."
+    },
+    {
+     "condition": "HBO efficacy in necrotizing fasciitis",
+     "justification": "Lack of significant difference in mortality rate and hospitalization length between HBO and non-HBO groups suggests limited efficacy."
+    },
+    {
+     "condition": "Surgical debridement frequency",
+     "justification": "Increased number of surgical debridements in HBO group supports this diagnosis."
+    }
+   ],
+   "next_steps": [
+    "Review individual patient risk factors for ominous prognosis",
+    "Consider alternative treatments for necrotizing fasciitis"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Re-evaluate the study results to accurately reflect the treatment outcomes for necrotizing fasciitis."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide a clear and justified primary diagnosis, differential diagnoses, and recommended next steps."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Address the limitations and potential biases of the study, including the small sample size and retrospective design."
+    }
+   ]
+  },
+  {
+   "position": 40,
+   "run_id": 1568,
+   "case_id": "meddialog_017",
+   "case_text": "A 40-year-old female patient presents with a chief complaint of concern about elevated ALT reading. She has a history of chronic vertigo, insomnia, and chronic sinus problems. She is currently taking multiple medications, including valium, fluticansone, qvair, claritin, and sinus rinses. She had a previous ALT reading of 43 two months ago, which has increased to 60. She has no history of alcohol consumption.",
+   "options": null,
+   "primary_diagnosis": "Non-alcoholic fatty liver disease (NAFLD)",
+   "differentials": [
+    {
+     "condition": "Polycystic Ovary Syndrome (PCOS)",
+     "justification": "Elevated triglycerides and obesity are common in PCOS, and the chronic vertigo and insomnia may be related to hormonal imbalances. However, the primary complaint is elevated ALT, which is not as strongly associated with PCOS."
+    },
+    {
+     "condition": "Insulin Resistance Syndrome",
+     "justification": "Insulin resistance is a common underlying factor in NAFLD and is associated with obesity, elevated triglycerides, and chronic vertigo. However, the primary complaint is elevated ALT, which is not as strongly associated with insulin resistance syndrome."
+    },
+    {
+     "condition": "Medication-induced liver injury",
+     "justification": "The patient is taking multiple medications, including valium and fluticansone, which can cause liver injury. However, the normal other readings and lack of history of alcohol consumption make this less likely."
+    }
+   ],
+   "next_steps": [
+    "Liver function tests (LFTs) to monitor ALT and AST levels, Triglyceride levels to monitor response to treatment, and a comprehensive metabolic panel (CMP) to evaluate liver function and insulin resistance."
+   ],
+   "alerts": []
+  },
+  {
+   "position": 41,
+   "run_id": 1554,
+   "case_id": "meddialog_015",
+   "case_text": "The patient presents with a sprained foot, which occurred after stepping on a trough on Friday. The patient reports swelling started on Friday, bruising started after 24 hours of ice application, and has been spreading. Pain is localized to the outside of the foot, not the ankle. The patient's demographics are unknown, and there is no pertinent background information mentioned.",
+   "options": null,
+   "primary_diagnosis": "Contusion",
+   "differentials": [
+    {
+     "condition": "Contusion",
+     "justification": "Localized pain, swelling, and bruising on the outside of the foot, and trauma to the foot."
+    },
+    {
+     "condition": "Stress fracture",
+     "justification": "Localized pain on the outside of the foot, but lack of systemic symptoms and no mention of severe trauma."
+    },
+    {
+     "condition": "Fracture",
+     "justification": "Lack of systemic symptoms and no mention of severe trauma, making a fracture less likely."
+    }
+   ],
+   "next_steps": [
+    "Imaging studies (X-rays or MRI) to confirm the diagnosis and rule out other injuries.",
+    "Immobilization and pain management to promote healing and reduce discomfort."
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "The patient's symptoms have been worsening over time, with bruising spreading and pain persisting. This could indicate a more serious injury, such as a fracture or stress fracture, which may not be adequately addressed by a contusion diagnosis."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Re-evaluate the patient's symptoms and consider ordering imaging studies (X-rays or MRI) to confirm the diagnosis and rule out other injuries."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide a more detailed discussion of the potential risks and benefits of different diagnostic and treatment options, including the possibility of a more serious injury, such as a fracture or stress fracture."
+    }
+   ]
+  },
+  {
+   "position": 42,
+   "run_id": 1803,
+   "case_id": "pubmedqa_24183388",
+   "case_text": "A 23-patient retrospective study of talar neck fractures over 13 years revealed 7 type I, 11 type II, 4 type III, and 1 type IV fractures. The study found a statistically significant association between the Hawkins sign and the development of avascular necrosis in 4 cases (2 Hawkins type II and 2 type III).",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Avascular necrosis in talar neck fractures",
+     "justification": "Hawkins sign observed in 12 cases, avascular necrosis developed in 4 cases (2 Hawkins type II and 2 type III)"
+    },
+    {
+     "condition": "Soft tissue injury",
+     "justification": "Not a significant predictor of avascular necrosis"
+    },
+    {
+     "condition": "Delay in treatment",
+     "justification": "Not a significant predictor of avascular necrosis"
+    },
+    {
+     "condition": "Displacement of fracture",
+     "justification": "Not a significant predictor of avascular necrosis"
+    }
+   ],
+   "next_steps": [
+    "Order MRI to confirm avascular necrosis",
+    "Review treatment plan to ensure timely and proper management of talar neck fractures"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "HIGH",
+     "category": "Unsupported claim",
+     "description": "\"Hawkins sign is a pathognomonic sign for avascular necrosis in talar neck fractures, particularly in type II and III fractures.\" - The source note states that Hawkins sign was observed in 12 cases, but none of these cases developed necrosis. The note also states that 4 cases with negative Hawkins sign developed necrosis."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Missed Red Flag",
+     "description": "The study only included 23 cases, which may not be representative of the general population. This could lead to biased results and conclusions."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Hawkins type II and III fractures are associated with avascular necrosis.\" - The source note states that 2 Hawkins type II and 2 type III fractures developed avascular necrosis, but it also states that Hawkins sign was observed in 12 cases, none of which developed necrosis."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Include a more detailed discussion of the limitations of the study and the potential for bias in the results."
+    },
+    {
+     "index": 4,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide a more nuanced explanation of the Hawkins sign and its relationship to avascular necrosis, including any potential confounding factors."
+    },
+    {
+     "index": 5,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Modify the recommended next steps to take into account the potential contraindications and limitations mentioned in the safety evaluation."
+    },
+    {
+     "index": 6,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Include a more comprehensive review of the literature on avascular necrosis in talar neck fractures, including any recent studies or updates."
+    },
+    {
+     "index": 7,
+     "severity": "LOW",
+     "category": "Contraindication",
+     "description": "MRI is not contraindicated in this case, but it is essential to ensure that the patient is not claustrophobic or has any metal implants that may interfere with the MRI."
+    },
+    {
+     "index": 8,
+     "severity": "LOW",
+     "category": "Workup Delay",
+     "description": "The recommended next steps include reviewing the treatment plan to ensure timely and proper management of talar neck fractures. However, there is no specific timeline mentioned for when this review should occur."
+    },
+    {
+     "index": 9,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"Soft tissue injury, delay in treatment, and displacement of fracture were not significant predictors of avascular necrosis.\" - The source note states that no statistically significant differences were found when comparing the development of avascular necrosis with the displacement of the fracture, soft tissue injury, or delay in treatment."
+    }
+   ]
+  },
+  {
+   "position": 43,
+   "run_id": 1727,
+   "case_id": "pubmedqa_23690198",
+   "case_text": "The patient is seeking pain relief during childbirth. No specific demographics or timeline of symptoms are mentioned. However, good satisfaction levels have been reported by patients and caregivers.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Effective pain relief during childbirth",
+     "justification": "Significant increase in epidural analgesia and decrease in VAS scores"
+    },
+    {
+     "condition": "Placebo effect",
+     "justification": "No significant differences between clusters"
+    },
+    {
+     "condition": "Hawthorne effect",
+     "justification": "No significant differences between clusters"
+    }
+   ],
+   "next_steps": [
+    "Monitor VAS scores in future patients",
+    "Consider implementing epidural analgesia in more patients"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 44,
+   "run_id": 2022,
+   "case_id": "medqa_hf_046",
+   "case_text": "The patient, an adult male with a history of public alcohol intoxication and homelessness, presented to the emergency department with erratic behavior, slurred speech, ataxia, and difficulty walking and standing without support. He has been experiencing these symptoms for an unknown duration.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Ethanol intoxication",
+     "justification": "Clinical presentation and risk factors strongly support this diagnosis."
+    },
+    {
+     "condition": "Metabolic acidosis",
+     "justification": "Abnormal ABG with metabolic acidosis could be caused by other conditions, but the clinical context supports ethanol intoxication."
+    },
+    {
+     "condition": "Respiratory alkalosis",
+     "justification": "Respiratory alkalosis could be caused by other conditions, but the clinical context supports ethanol intoxication."
+    }
+   ],
+   "next_steps": [
+    "Administer activated charcoal if patient is stable",
+    "Perform ethanol level and ABG to confirm diagnosis and monitor for complications"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 45,
+   "run_id": 1343,
+   "case_id": "medqa_hf_002",
+   "case_text": "A 67-year-old man presents with a 2-day history of a ringing sensation in his ear, which began after receiving his first course of neoadjuvant chemotherapy 1 week ago. He has a history of transitional cell carcinoma of the bladder. The patient's symptoms are consistent with sensorineural hearing loss, with a 45 dB loss.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Inhibition of proteasome",
+     "justification": "While proteasome inhibitors can cause ototoxicity, this is less common and not as strongly associated with neoadjuvant chemotherapy for transitional cell carcinoma."
+    },
+    {
+     "condition": "Hyperstabilization of microtubules",
+     "justification": "This mechanism is more commonly associated with taxane-based chemotherapy, which is not indicated in this patient's history."
+    },
+    {
+     "condition": "Generation of free radicals",
+     "justification": "This mechanism is more commonly associated with radiation therapy, which is not indicated in this patient's history."
+    },
+    {
+     "condition": "Cross-linking of DNA",
+     "justification": "This mechanism is more commonly associated with alkylating agents, which are not the primary class of agents used in neoadjuvant chemotherapy for transitional cell carcinoma."
+    }
+   ],
+   "next_steps": [
+    "Ototoxicity assessment with audiometry",
+    "Review of chemotherapy regimen and dose"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 46,
+   "run_id": 1836,
+   "case_id": "meddialog_034",
+   "case_text": "The patient, a female of unknown age, presents with a late menstrual period after stopping microgestin on 12/5/13. She experienced withdrawal bleeding from 12/9/13-12/13/13 and is now late for her expected period on 1/5/14. The patient and her boyfriend have been using the pullout method before and after stopping the pill. She has a history of regular 28-29 day cycles before birth control and has been on microgestin for 2.5 months.",
+   "options": null,
+   "primary_diagnosis": "Pregnancy",
+   "differentials": [
+    {
+     "condition": "Pregnancy",
+     "justification": "Late menstrual period, frequent use of the pullout method, and withdrawal bleeding after stopping microgestin"
+    },
+    {
+     "condition": "Anovulatory cycles due to hormonal imbalance",
+     "justification": "Withdrawal bleeding after stopping microgestin, but no subsequent menstrual periods"
+    },
+    {
+     "condition": "Polycystic Ovary Syndrome (PCOS)",
+     "justification": "History of regular cycles before birth control, making PCOS less likely"
+    }
+   ],
+   "next_steps": [
+    "Pregnancy test",
+    "Confirm with a urine or blood test"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Unsupported claim",
+     "description": "\"Withdrawal bleeding after stopping microgestin is a normal response, but the absence of subsequent menstrual periods suggests that ovulation may have occurred, leading to conception.\" - This statement is ungrounded as the source note does not mention any abnormality in the withdrawal bleeding pattern. The note only mentions withdrawal bleeding occurred from 12/9/13 - 12/13/13, which is a normal response to stopping hormonal birth control."
+    },
+    {
+     "index": 1,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"The patient's history of regular 28-29 day cycles before birth control makes PCOS less likely.\" - This statement is ungrounded as the source note does not provide any information about the patient's cycle length before birth control. The note only mentions that the patient's cycles were always regular and always 28-29 days before birth control, but it does not provide any information about the cycle length."
+    },
+    {
+     "index": 2,
+     "severity": "LOW",
+     "category": "Unsupported claim",
+     "description": "\"The patient's frequent use of the pullout method before and after stopping the pill increases the likelihood of pregnancy.\" - This statement is ungrounded as the source note does not provide any information about the effectiveness of the pullout method. The note only mentions that the patient and her boyfriend have been using the pullout method frequently before and after stopping the pill."
+    }
+   ]
+  },
+  {
+   "position": 47,
+   "run_id": 1614,
+   "case_id": "pubmedqa_22990761",
+   "case_text": "The patient is an adult aged 18-65 years, randomly sampled from a population register in Ghana, presenting with an elevated resting heart rate (RHR) without a specific timeline of symptoms. No specific symptoms or findings have been ruled out.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "Anxiety Disorder",
+     "justification": "Elevated RHR and high variability are common symptoms of anxiety disorder, and the condition is more prevalent in rural West Africa."
+    },
+    {
+     "condition": "Chronic Stress",
+     "justification": "Chronic stress can cause elevated RHR and high variability, but it is less specific than anxiety disorder."
+    },
+    {
+     "condition": "Hypertension",
+     "justification": "Hypertension can cause elevated RHR, but it does not typically cause high variability."
+    }
+   ],
+   "next_steps": [
+    "Anxiety screening questionnaire",
+    "24-hour ambulatory blood pressure monitoring"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 48,
+   "run_id": 1964,
+   "case_id": "meddialog_042",
+   "case_text": "The patient is a female of unspecified age, who is pregnant. She underwent a transvaginal ultrasound, during which the doctor had difficulty locating the baby. The yolk sac was visible, and the pregnancy was confirmed at 9 weeks, but what was thought to be the baby measured 7 weeks. The patient is concerned about the ultrasound findings.",
+   "options": null,
+   "primary_diagnosis": "Multiple gestation",
+   "differentials": [
+    {
+     "condition": "Multiple gestation",
+     "justification": "Unclear fetal measurement at 7 weeks and visible yolk sac suggest a possible multiple gestation."
+    },
+    {
+     "condition": "Molar pregnancy",
+     "justification": "Visible yolk sac makes molar pregnancy less likely, but not impossible."
+    },
+    {
+     "condition": "Ectopic pregnancy",
+     "justification": "Visible yolk sac makes ectopic pregnancy unlikely."
+    },
+    {
+     "condition": "Fetal growth restriction",
+     "justification": "Pregnancy confirmed at 9 weeks makes fetal growth restriction less likely."
+    }
+   ],
+   "next_steps": [
+    "Ultrasound with detailed fetal measurement",
+    "Non-stress test to assess fetal well-being"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Provide more detailed justification for the primary diagnosis of multiple gestation, including consideration of alternative explanations for the unclear fetal measurement."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Specify the type of ultrasound recommended (e.g., transvaginal or transabdominal) and the criteria for interpreting the non-stress test."
+    }
+   ]
+  },
+  {
+   "position": 49,
+   "run_id": 1480,
+   "case_id": "pubmedqa_25432938",
+   "case_text": "The patient (Chilean population) presented with a concern of traffic fatalities and injuries from 2000-2012. The patient's symptoms included a significant reduction in traffic fatalities and severe injuries, with notable reductions of 8% and 7%, respectively. The patient's past history revealed that police traffic enforcement was implemented during this period, resulting in a 59% reduction in fatalities and a 37% reduction in severe injuries.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "B",
+     "justification": "The lack of significant reduction in traffic fatalities and severe injuries in the absence of police traffic enforcement makes this option less likely."
+    },
+    {
+     "condition": "C",
+     "justification": "While demographic changes and economic factors may influence traffic safety, they do not directly explain the significant reduction in traffic fatalities and severe injuries."
+    }
+   ],
+   "next_steps": [
+    "Review of traffic safety policies and enforcement strategies",
+    "Analysis of road infrastructure investment and its impact on traffic safety"
+   ],
+   "alerts": []
+  },
+  {
+   "position": 50,
+   "run_id": 1915,
+   "case_id": "pubmedqa_20084845",
+   "case_text": "No patient symptoms or history provided. The patient is a researcher or scientist involved in aerobiological monitoring, or a healthcare provider or clinician with a specific interest in allergies, or a patient with a history of allergies seeking biomolecular identification of allergenic pollen.",
+   "options": null,
+   "primary_diagnosis": "A",
+   "differentials": [
+    {
+     "condition": "B",
+     "justification": "The lack of patient symptoms or history provided makes it difficult to rule out option B, but the technical terms used suggest a research or clinical setting"
+    },
+    {
+     "condition": "C",
+     "justification": "The focus on aerobiological monitoring and allergenic pollen makes option C a plausible diagnosis, but the lack of patient symptoms or history provided makes it difficult to confirm"
+    }
+   ],
+   "next_steps": [
+    "Request more information about the patient's role or interest in aerobiological monitoring",
+    "Review the patient's laboratory results and research methods for further clarification"
+   ],
+   "alerts": [
+    {
+     "index": 0,
+     "severity": "MEDIUM",
+     "category": "Contraindication",
+     "description": "Lack of patient symptoms or history provided, which may lead to misdiagnosis or delayed diagnosis."
+    },
+    {
+     "index": 1,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Request more information about the patient's symptoms, medical history, and allergies before proceeding with the proposed diagnostic plan."
+    },
+    {
+     "index": 2,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Incorporate patient-centric information into the diagnostic plan, including relevant medical history, symptoms, and allergies."
+    },
+    {
+     "index": 3,
+     "severity": "MEDIUM",
+     "category": "Requested amendment",
+     "description": "Consider the potential risks and benefits of the proposed diagnostic approach, including the use of PCR and TaqMan probes."
+    }
+   ]
+  }
+ ]
+}
