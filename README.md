@@ -28,7 +28,8 @@ questions.
 
 - Runs 300 MedQA-USMLE questions through the same pipeline at five governance levels, open and closed loop, and stores every run.
 - Re-scores the stored runs without calling a model (`scripts/rescore_medqa.py`) against the answer key, a majority-class and a random baseline, with paired tests and Holm correction.
-- Publishes the result, including the negative ones, on a static site that works offline: no checks 43.0%, all checks fed back 37.3%, always "A" 28.0%, random 25.0%; nothing is significant after Holm.
+- Publishes the result, including the negative ones, on a site that works offline: no checks 43.0%, all checks fed back 37.3%, always "A" 28.0%, random 25.0%; nothing is significant after Holm.
+- Lets anyone look inside: replay any of the 300 questions through the stored runs (what each check flagged, whether a revision fixed or broke the answer) and try the 14 medicine rules in the browser. Invited clinicians rate the 50-item review protocol on the same site.
 
 | Desktop, light | Desktop, dark |
 |---|---|
@@ -45,7 +46,12 @@ questions.
 | Governance levels G0 to G4, open and closed loop | `src/`, `uv run govbench` | Needs a provider API key; paid calls |
 | Re-scoring and statistics | `scripts/rescore_medqa.py`, `uv run govbench-rigor` | No model calls; CI checks `results/metrics.json` is reproduced |
 | 14 contraindication rules | `src/clinical/rules.py` | Run on every level; do not change the scored answer |
-| Results website | `client/`, https://govmed.nikshith.cv | 7 screens, numbers read from the results files at build time |
+| Results website | `client/`, https://govmed.nikshith.cv | 10 screens, numbers read from the results files at build time |
+| Try a case | /cases, `scripts/build_replay.py` | Every question's stored answers at G0 to G4, flags per check, fixed/broke; no model call. A test recomputes accuracy from these files |
+| Learn how each check works | /methodology | One real stored example per check where its revision fixed an answer and one where it broke one |
+| Medicine check (educational) | /medicine-check, `client/src/rules.js` | The 14 rules in the browser; a 1,854-case test keeps the JavaScript and Python rules identical. Not a drug-interaction database |
+| Clinician review | /review, `client/cloudflare/review.js` | Invite-only reviewer accounts on Cloudflare D1; ratings of the 50 protocol items; export and delete on /your-data; `scripts/review_kappa.py` |
+| Local clinician workspace | `client/workspace/`, `npm run workspace` | Case entry, live pipeline and experiment runner; this machine only, never deployed; paid calls |
 | Questions about this site | /about | Keyword search over written answers, in the browser; never medical advice |
 | Offline | `client/public/sw.js` | The site works offline after the first visit |
 | Research API | `src/api/server.py` | Local only, not deployed |
@@ -56,6 +62,8 @@ questions.
 |---|---|---|
 | Research, diagnosis, verifier, safety validator, consistency checker, attending review | Pretrained LLM (`meta/llama-3.2-11b-vision-instruct`, NVIDIA NIM); the attending is simulated, not a human | Provider API, during benchmark runs only |
 | Contraindication checks, scoring, baselines | Rules and arithmetic | Python, locally |
+| Medicine check on the site | The same 14 rules, ported to JavaScript (parity-tested) | In the browser, offline |
+| Try a case | Stored outputs of the pretrained LLM; no model runs | In the browser, offline after a visit |
 | Website help box | Rules: BM25 keyword search over written answers | In the browser, offline |
 | Trained models (ours) | None | - |
 | Gemini | Supported as a provider for the research CLI; not used for any reported result, not used by the website | - |
@@ -201,21 +209,27 @@ not help while those checks cannot tell right answers from wrong ones.
 
 `client/` is a static React site, deployed to Cloudflare Workers at https://govmed.nikshith.cv. Every number on it
 is read at build time from `results/metrics.json` and `results/rigor_report_medqa_paired.json`; a unit test fails if a
-table differs from those files. It has no accounts or API calls and gives no medical advice; its only input is the
-help box on /about, which answers questions about the site inside the browser.
+table differs from those files. It gives no medical advice and runs no model. Everything except clinician review works
+in the browser and sends nothing you type to a server. Clinician review is the only part with accounts: invited
+reviewers only, on Cloudflare D1 through the site's Worker.
 
 | Page | Shows |
 |---|---|
 | `/` | Accuracy against random and majority-class baselines, headline findings, source of each result |
 | `/results` | Paired tests vs no checks, revisions fixed/broken, alert AUROC, calibration, cost, power |
 | `/methodology` | Configurations, sampling, scoring, statistics, how to reproduce |
-| `/datasets` | Sources, licences, and why the 150-case set is not shown |
-| `/limitations`, `/about`, `/your-data` | Limits, provenance, and deleting the one stored setting (theme) |
+| `/cases` | Try a case: search and filter the 300 questions; one question's answers, flags and revisions at every level |
+| `/medicine-check` | The 14 rules on medicines, conditions and allergies you enter (educational; 112 for emergencies in India) |
+| `/datasets` | Sources, licences (MedQA licence checked 21 Dec 2026), and why the 150-case set is not shown |
+| `/review` | Invite-only clinician review of the 50 protocol items (needs the internet) |
+| `/limitations`, `/about`, `/your-data` | Limits, provenance; on /your-data, deleting the theme setting and a reviewer's export and account deletion |
 
 ```bash
 cd client && npm ci
 npm run dev          # http://localhost:5173
-npm test             # unit tests with coverage: routes, numbers = results files, contrast, help box
+npm test             # unit tests with coverage: routes, numbers = results files, rules parity, replay = metrics, screens
+npm run test:worker  # review API through wrangler dev with a local D1: auth, isolation, CSRF, rate limits, delete
+npm run check:public # fails if any local-workspace route or component is in dist/
 npx playwright test  # e2e, axe and visual on the production build, 9 device profiles + WebKit, no retries
 npm run deploy       # build, prepare .cloudflare/, deploy with the commit hash as the message
 ```
@@ -228,9 +242,10 @@ served by a Cloudflare Worker; Vitest, Playwright and axe-core for tests; GitHub
 ## Tests
 
 ```bash
-uv run pytest -q                       # 190 Python tests, including the metrics.json re-score
+uv run pytest -q                       # 194 Python tests, including the metrics.json re-score and rules parity
 python3 scripts/rescore_medqa.py       # re-score the stored runs; exits 1 if any accuracy differs
-cd client && npm test                  # Vitest (18) with coverage
+cd client && npm test                  # Vitest (42) with coverage
+npm run test:worker                    # 8 review-API tests on the real Worker with a local D1
 npx playwright test                    # e2e, axe (light and dark) and visual regression; FIREFOX=1 adds Firefox
 ```
 
@@ -244,13 +259,22 @@ see [SECURITY.md](SECURITY.md). The site sends a strict Content-Security-Policy 
 or style, `frame-ancestors 'none'`), HSTS, nosniff, Referrer-Policy, Permissions-Policy and cross-origin isolation
 headers. CI runs `npm audit` and `pip-audit`; Dependabot and CodeQL are on.
 
+Clinician review accounts: sign-up needs an invite code held as a Worker secret; passwords use PBKDF2-SHA256 (100,000
+iterations, per-user salt); the session is a random token in a `__Host-` cookie (HttpOnly, Secure, SameSite=Lax), stored
+only as a hash and replaced at every sign-in; every query is parameterized and scoped to the signed-in reviewer;
+sign-in and sign-up are rate-limited; every state-changing request must come from this site with a JSON body. A test
+shows one reviewer cannot read or change another's ratings. Reviewer names and roles are self-declared. None of this
+makes the site unbreakable.
+
 ## Offline support
 
-After the first visit a service worker keeps the app page and its files, so every screen and the help box work
-without a connection; a note says when you are offline. Only the links to GitHub need the internet.
+After the first visit a service worker keeps the app page and its files, so the result screens, the help box and the
+medicine check work without a connection; a note says when you are offline. Try a case keeps the question list and
+every question you open (or all of them, with "Save all questions for offline use"). Clinician review needs the
+internet and is never cached.
 
-The earlier clinician workspace, experiment runner and review pages were removed from the interface in
-December 2026 (see `docs/AUDIT.md`). The FastAPI server below still exposes the research API locally.
+The clinician workspace and experiment runner were removed from the public site in December 2026 (see
+`docs/AUDIT.md`) and now run only on your own machine (see "Local clinician workspace" below).
 
 ---
 
@@ -391,13 +415,14 @@ client/src/__tests__/, client/e2e/  website unit and end-to-end tests
 
 - A single model and provider was benchmarked, in both experiments.
 - 79 of the 150 gold labels are templated titles rather than diagnoses, so accuracy rests on 71 scorable cases.
-- No clinician validation has been collected yet.
+- No clinician validation has been collected yet: the review site is built, but no clinician has rated anything.
 - The deterministic rules cover 14 common contraindications; they are a safety net, not a drug-interaction database.
 - The identifier check is pattern matching. It misses names without a title and is not de-identification.
 - The injection guard is not a guarantee. In the stored 12-case evaluation (`results/injection_eval_nvidia_g4.json`) no
   attack was obeyed and the rule alert fired every time, but model alerts were suppressed in one case.
-- Access control is one shared token. There are no user accounts, roles or rate limits. Runs are stored with their
-  agent steps, but there is no log of who did what, and reviewer IDs are self-declared.
+- The local research API's access control is one shared token. The public site's only accounts are invited
+  clinician reviewers (rate-limited, per-reviewer data); their names and roles are self-declared. Runs are stored with
+  their agent steps, but there is no log of who did what.
 - The demo mode shows example token counts and costs; nothing is billed.
 - The manuscript in `paper/` reports only measured results; `scripts/check_paper_numbers.py` enforces this.
 
@@ -409,8 +434,16 @@ client/src/__tests__/, client/e2e/  website unit and end-to-end tests
   baselines, with paired tests and Holm correction. The negative results are published too.
 - A 12-attack prompt-injection evaluation, an identifier check and an API token. Runs are stored with their agent
   steps.
-- A 50-item clinician review protocol with Fleiss' kappa, ready to use.
-- A read-only results website that works offline. A test checks every number on it against the results files.
+- A 50-item clinician review protocol with Fleiss' kappa, and a review site for it: invite-only reviewer accounts on
+  Cloudflare D1, with security tests on the real Worker (isolation, CSRF, rate limits, session rotation) and an
+  export plus `scripts/review_kappa.py`.
+- A results website that works offline. A test checks every number on it against the results files.
+- Try a case: all 300 questions replayed from the stored runs, with what each check flagged and whether a revision
+  fixed or broke the answer. A test recomputes accuracy and fixed/broke counts from these files.
+- A plain-words guide to each check, with one real stored example where it fixed an answer and one where it broke one.
+- An educational medicine check: the 14 rules in the browser, kept identical to the Python rules by a 1,854-case test.
+- The clinician workspace and experiment runner, restored as a local-only app with a CI check that keeps them out of
+  the public site.
 
 Phases 2 and 3 below are plans: none of it is built yet.
 
@@ -418,7 +451,7 @@ Phases 2 and 3 below are plans: none of it is built yet.
 
 - **Carried over from [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md):**
   - repeat the MedQA open- and closed-loop experiment on a second, larger model;
-  - collect ratings from at least three clinicians on the same 50 outputs;
+  - recruit at least three clinicians to rate the same 50 outputs on the review site, then report Fleiss' kappa;
   - test better-calibrated checks, starting from the attending simulator, the only one whose feedback trended
     positive.
 - **GovBench as a reusable harness.** Package the governance levels, scoring and statistics so any team can plug in
