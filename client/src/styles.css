@@ -33,9 +33,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* Arial sized to IBM Plex Sans's metrics (@capsizecss/metrics), so the swap to the web font barely moves the text (CLS). */
+@font-face {
+  font-family: 'Plex Sans Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 101.17%; ascent-override: 101.32%; descent-override: 27.18%; line-gap-override: 0%;
+}
 body {
   margin: 0; background: var(--page); color: var(--ink);
-  font: 16px/1.6 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+  font: 16px/1.6 'IBM Plex Sans Variable', 'IBM Plex Sans', 'Plex Sans Fallback', system-ui, sans-serif;
 }
 .num, td.n { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 a { color: var(--accent); text-underline-offset: 2px; }
@@ -67,7 +72,8 @@ nav.main a[aria-current='page'] { color: var(--accent); background: var(--soft);
 .theme button { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: .8rem; padding: .2rem .55rem; border-radius: 4px; cursor: pointer; }
 .theme button[aria-checked='true'] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
 
-main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+/* min-height keeps the footer below the fold while a screen's data loads, so it doesn't jump (CLS). */
+main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; min-height: 100vh; }
 .lede { font-size: 1.1rem; color: var(--ink-2); max-width: 46rem; }
 .notice { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--card); padding: .85rem 1rem; border-radius: 6px; margin: 1.25rem 0; max-width: 52rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
