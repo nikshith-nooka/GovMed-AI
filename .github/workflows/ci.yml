@@ -68,6 +68,10 @@ jobs:
       - run: npm run build
       - name: Worker bundle prepares
         run: node cloudflare/prepare.mjs
+      - name: The public build contains none of the local workspace's routes or components
+        run: npm run check:public
+      - name: The local workspace still builds (never deployed)
+        run: npx vite build --config workspace/vite.config.js
 
   e2e:
     runs-on: ubuntu-latest
