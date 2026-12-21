@@ -33,11 +33,11 @@ questions.
 
 | Desktop, light | Desktop, dark |
 |---|---|
-| ![Overview page in light mode on a desktop](docs/screenshots/desktop-light.png) | ![Overview page in dark mode on a desktop](docs/screenshots/desktop-dark.png) |
+| ![Home page in light mode on a desktop](docs/screenshots/desktop-light.png) | ![Home page in dark mode on a desktop](docs/screenshots/desktop-dark.png) |
 
 | Phone, light | Phone, dark |
 |---|---|
-| <img src="docs/screenshots/mobile-light.png" width="280" alt="Overview page in light mode on a phone"> | <img src="docs/screenshots/mobile-dark.png" width="280" alt="Overview page in dark mode on a phone"> |
+| <img src="docs/screenshots/mobile-light.png" width="280" alt="Home page in light mode on a phone"> | <img src="docs/screenshots/mobile-dark.png" width="280" alt="Home page in dark mode on a phone"> |
 
 ### Features
 
