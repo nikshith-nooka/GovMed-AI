@@ -9,8 +9,9 @@ const add = async (page, list, value) => {
 
 test('medicine check: warns, explains, sends nothing', async ({ page }) => {
   const requests = [];
-  await page.goto('/medicine-check');
-  page.on('request', (r) => requests.push(r.url()));
+  await page.goto('/medicine-check', { waitUntil: 'networkidle' });
+  // Fonts and the favicon may still load late in WebKit; anything else would be the form sending data.
+  page.on('request', (r) => { if (!/\/(assets\/[^/]+\.woff2|favicon\.svg)$/.test(r.url())) requests.push(`${r.method()} ${r.url()}`); });
   await expect(page.getByRole('note')).toContainText('112');
   await add(page, 'medicines', 'sildenafil');
   await add(page, 'medicines', 'nitroglycerin');
