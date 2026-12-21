@@ -25,6 +25,8 @@ jobs:
         run: uv run pytest -q --junitxml=junit-python.xml
       - name: Re-score the MedQA runs, no model calls
         run: python3 scripts/rescore_medqa.py && git diff --exit-code results/metrics.json
+      - name: Replay files for /cases are rebuilt from the stored runs, no model calls
+        run: uv run python scripts/build_replay.py && git diff --exit-code client/public/replay client/src/learn_examples.json
       - name: Ledger colour checks
         run: python3 scripts/ledger_contrast.py
       - name: Dependency audit

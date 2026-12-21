@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const screens = [
   ['/', /^GovBench-Clinical: do safety checks/, 'Do safety checks make medical AI more accurate?'],
+  ['/cases', /^Try a case · /, 'Try a case'],
   ['/medicine-check', /^Medicine safety check \(educational\) · /, 'Medicine safety check'],
   ['/results', /^Results · GovBench-Clinical$/, 'Results'],
   ['/methodology', /^Methodology · /, 'Methodology'],
@@ -62,7 +63,7 @@ test('the negative results stay visible', async ({ page }) => {
   await expect(page.locator('main')).toContainText('not significant');
 });
 
-const INPUTS = { '/about': 1, '/medicine-check': 5 }; // help box; medicine check (3 lists + 2 numbers)
+const INPUTS = { '/about': 1, '/cases': 1, '/medicine-check': 5 }; // help box; case search; medicine check (3 lists + 2 numbers)
 test('no sign-in; inputs only where a feature needs them', async ({ page }) => {
   for (const [path] of screens) {
     await page.goto(path);

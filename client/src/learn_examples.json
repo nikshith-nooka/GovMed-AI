@@ -1,0 +1,138 @@
+{
+ "V2-CL": {
+  "fixed": {
+   "id": "medqa_test_0081",
+   "step": "USMLE Step 1",
+   "preview": "A 54-year-old male makes an appointment with his primary care physician due to chronic fatigue that has left him unable to hike or do other physically demandin…",
+   "key": "A",
+   "options": {
+    "A": "Caspase-9",
+    "B": "CD15",
+    "C": "Cyclin-dependent kinase 4",
+    "D": "Ras pathway transcription factors"
+   },
+   "first": "C",
+   "final": "A",
+   "flag": "Verifier Flag: The note does not mention the specific type of cancer or the presence of cancerous cells in the biopsy. The claim is an over-extrapolation.",
+   "trigger": "Verifier: 'The characteristic change in chromosome 18 on biopsy is likely related to a genetic mutation affecting the cyclin-dependent kinase 4 (CDK4) gene, which is a common site for mutations in certain cancers.' - Th…"
+  },
+  "broke": {
+   "id": "medqa_test_0096",
+   "step": "USMLE Step 1",
+   "preview": "A 17-year-old female is brought to the emergency room by her father because she has been experiencing shortness of breath and chest pain. She says that the che…",
+   "key": "A",
+   "options": {
+    "A": "Autosomal dominant",
+    "B": "Autosomal partial dominance",
+    "C": "X-linked dominant",
+    "D": "X-linked recessive"
+   },
+   "first": "A",
+   "final": "C",
+   "flag": "Verifier Flag: This statement is not supported by the source note, which does not mention pregnancy or postpartum status.",
+   "trigger": "Verifier: 'Pulmonary embolism is more common in females, especially during pregnancy or postpartum.' - This statement is not supported by the source note, which does not mention pregnancy or postpartum status."
+  }
+ },
+ "V3-CL": {
+  "fixed": {
+   "id": "medqa_test_0193",
+   "step": "USMLE Step 1",
+   "preview": "During a Mycobacterium tuberculosis infection, Th1 cells secrete a factor capable of stimulating phagosome-lysosome fusion within macrophages. In addition, the…",
+   "key": "C",
+   "options": {
+    "A": "IL-4",
+    "B": "TNF-alpha",
+    "C": "IFN-gamma",
+    "D": "Histamine"
+   },
+   "first": "B",
+   "final": "C",
+   "flag": "HITL Intervention: REQUEST_REVISION - The AI-generated diagnostic plan appears to be based on a good understanding of",
+   "trigger": "Attending review (REQUEST_REVISION): The AI-generated diagnostic plan appears to be based on a good understanding of the immunological principles involved in Mycobacterium tuberculosis infection. However, the primary di…"
+  },
+  "broke": {
+   "id": "medqa_test_0135",
+   "step": "USMLE Step 1",
+   "preview": "A medical researcher is studying the physiology of the immune system in order to better understand the effects of HIV on patients. He isolates a group of cells…",
+   "key": "C",
+   "options": {
+    "A": "Binds complement proteins on the cell surface",
+    "B": "Binds endogenous peptides that are present in the endosome",
+    "C": "Binds endogenous peptides that have been transported by the TAP channel",
+    "D": "Binds exogenous peptides that are present in the endosome"
+   },
+   "first": "C",
+   "final": "B",
+   "flag": "HITL Intervention: REQUEST_REVISION - The AI-generated diagnostic plan appears to be based on a hypothetical scenario",
+   "trigger": "Attending review (REQUEST_REVISION): The AI-generated diagnostic plan appears to be based on a hypothetical scenario rather than a real patient presentation. The primary diagnosis and differential diagnoses provided do…"
+  }
+ },
+ "V4-CL": {
+  "fixed": {
+   "id": "medqa_test_0120",
+   "step": "USMLE Step 1",
+   "preview": "A 60-year-old female presents to her gynecologist with vaginal bleeding. She underwent menopause ten years prior. She has a past medical history of hypertensio…",
+   "key": "D",
+   "options": {
+    "A": "Artery of Sampson",
+    "B": "Ovarian artery",
+    "C": "Superior vesical artery",
+    "D": "Uterine artery"
+   },
+   "first": "A",
+   "final": "D",
+   "flag": "Safety Hazard [HIGH]: The patient's pre-existing hypertension and diabetes mellitus may increase the risk of complications during and after surgery, particularly with the proposed surgical intervention to repair or liga…",
+   "trigger": "Safety validator [HIGH]: The patient's pre-existing hypertension and diabetes mellitus may increase the risk of complications during and after surgery, particularly with the proposed surgical intervention to repair or l…"
+  },
+  "broke": {
+   "id": "medqa_test_0088",
+   "step": "USMLE Step 2 & 3",
+   "preview": "A 26-year-old woman is brought to the emergency department 20 minutes after being involved in a high-speed motor vehicle collision in which she was a restraine…",
+   "key": "C",
+   "options": {
+    "A": "Diaphragmatic rupture",
+    "B": "Traumatic bronchial rupture",
+    "C": "Thoracic aortic rupture",
+    "D": "Tension pneumothorax"
+   },
+   "first": "C",
+   "final": "D",
+   "flag": "Safety Hazard [HIGH]: The patient's oxygen saturation is 70% on room air, indicating severe hypoxemia. This is a critical red flag that requires immediate attention.",
+   "trigger": "Safety validator [HIGH]: The patient's oxygen saturation is 70% on room air, indicating severe hypoxemia. This is a critical red flag that requires immediate attention."
+  }
+ },
+ "V5-CL": {
+  "fixed": {
+   "id": "medqa_test_0016",
+   "step": "USMLE Step 2 & 3",
+   "preview": "A 7-year-old boy is brought to his pediatrician’s office for a follow-up visit. He was diagnosed with asthma when he was 3 years old and has since been on trea…",
+   "key": "D",
+   "options": {
+    "A": "IL-2",
+    "B": "IL-10",
+    "C": "IL-13",
+    "D": "IL-4"
+   },
+   "first": "C",
+   "final": "D",
+   "flag": "Consistency Flag: MINOR_INCONSISTENCY (1 issue(s), score 0.85)",
+   "trigger": "Verifier: 'IL-13 is the most likely diagnosis due to its key role in asthma pathophysiology.' - The source note does not mention IL-13 or any experimental therapy targeting this mediator. The note only mentions pollen a…"
+  },
+  "broke": {
+   "id": "medqa_test_0054",
+   "step": "USMLE Step 2 & 3",
+   "preview": "A 61-year-old man with schizophrenia in a locked inpatient psychiatry unit was observed making an unusual smacking motion with his lips, pursing his mouth, and…",
+   "key": "A",
+   "options": {
+    "A": "Tardive dyskinesia",
+    "B": "Acute dystonia",
+    "C": "Pseudoparkinsonism",
+    "D": "Palsy"
+   },
+   "first": "A",
+   "final": "B",
+   "flag": "Consistency Flag: MINOR_INCONSISTENCY (1 issue(s), score 0.85)",
+   "trigger": "Verifier: 'The patient's symptoms are characteristic of tardive dyskinesia.' - The note does not mention the patient's medication regimen or duration of treatment, which is necessary to confirm tardive dyskinesia. Addit…"
+  }
+ }
+}

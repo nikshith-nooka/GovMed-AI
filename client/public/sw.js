@@ -1,5 +1,5 @@
 // Keeps the site usable offline. Pages: network first (so a new deploy shows at once), cached copy when offline.
-// Hashed /assets/ files and fonts: cache first. Only this site's own GET requests are touched.
+// Hashed /assets/ files and fonts: cache first. /replay/ data: network first, kept for offline use. Only this site's own GET requests are touched.
 const CACHE = 'govmed-v1';
 
 self.addEventListener('install', (e) => {
@@ -30,6 +30,14 @@ self.addEventListener('fetch', (e) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('/', copy)); }
       return res;
     }).catch(() => caches.match('/')));
+    return;
+  }
+  if (new URL(req.url).pathname.startsWith('/replay/')) {
+    // Replay data: network first so a rebuilt file shows at once; the stored copy when offline.
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req).then((hit) => hit || Response.error())));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {

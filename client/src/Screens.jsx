@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ErrorText, Link } from './App.jsx';
 import { ask, REPORT_URL } from './help.js';
+import { Learn } from './Learn.jsx';
 import {
   accuracyRows, alwaysAlert, aurocRange, baseline, bestSingle, closedAll, closedEffect, closedTest, CHECKS, fileUrl, int,
   majorityGap, metrics, num, pct, pval, report, REPO,
@@ -80,7 +81,7 @@ export function Overview() {
         <li>No governance signal tells right answers from wrong ones much better than chance: AUROC <N>{num(aurocRange[0])}</N> to <N>{num(aurocRange[1])}</N> (<N>{num(0.5, 1)}</N> is chance).</li>
         <li>The safety validator raised at least one alert on <N>{pct(alwaysAlert[0].fire_rate)}</N> of runs, so an alert says nothing about whether an answer is wrong.</li>
       </ul>
-      <p><Link to="/results" className="btn btn-primary">See every table</Link></p>
+      <p className="btns"><Link to="/results" className="btn btn-primary">See every table</Link> <Link to="/cases" className="btn">Try a case: see one question</Link> <Link to="/methodology#learn-h" className="btn">Learn how each check works</Link></p>
 
       <h2>Where each result comes from</h2>
       <SourceLabels />
@@ -144,6 +145,7 @@ export function Results() {
       <SourceNote files={['results/rigor_report_medqa_paired.json']} />
 
       <h2>3. What the closed-loop revisions did</h2>
+      <p>Real examples of a revision fixing and breaking an answer are under <Link to="/methodology#learn-h">How each check works</Link>; every question is in <Link to="/cases">Try a case</Link>.</p>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
         <table>
           <thead><tr><th>Configuration</th><th className="n">Runs revised</th><th className="n">Fixed</th><th className="n">Broke</th><th className="n">Sign test p</th></tr></thead>
@@ -225,6 +227,7 @@ export function Methodology() {
         </table>
       </div>
       <p><strong>Open loop</strong> (V5): checks only add warnings; the answer is the baseline's. <strong>Closed loop</strong> (-CL): a serious concern (a hallucination flag, a HIGH or CRITICAL safety flag, a severe inconsistency or a revision request) sends the answer back for exactly one revision, and the checks run again on it.</p>
+      <Learn />
       <h2>Questions</h2>
       <p>
         <N>{metrics.dataset.n}</N> questions sampled from the <N>{int(metrics.dataset.split_size)}</N>-question {metrics.dataset.split} split of {metrics.dataset.name},
@@ -259,8 +262,8 @@ export function Datasets() {
             <tr>
               <td>MedQA-USMLE, 4 options (Jin et al., 2021). Original: <a href="https://github.com/jind11/MedQA">jind11/MedQA</a>. Copy used: <a href="https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options">GBaker/MedQA-USMLE-4-options</a></td>
               <td><N>{metrics.dataset.n}</N> test questions, seed <N>{metrics.dataset.seed}</N>: <Src path="benchmarks/medqa_300.json" /></td>
-              <td>Original repository: MIT. Hugging Face copy: tagged CC BY 4.0 by its uploader.</td>
-              <td>Yes: all results on this site</td>
+              <td>Original repository: MIT (its LICENSE file, checked 21 Dec 2026; the README asks users of the data to cite the paper, which this page does). Hugging Face copy: tagged CC BY 4.0 by its uploader (checked the same day). Both allow sharing with attribution.</td>
+              <td>Yes: all results, and the questions, options and answer key on <Link to="/cases">Try a case</Link>, credited to Jin et al.</td>
             </tr>
             <tr>
               <td>Mixed 150-case set (MedQA, <a href="https://github.com/pubmedqa/pubmedqa">PubMedQA</a>, MedDialog): <Src path="benchmarks/curated_sample.json" /></td>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DESCRIPTIONS, NAV, PATHS, pageOf, titleOf } from './pages.js';
 import { REPO } from './data.js';
+import { Cases } from './Cases.jsx';
 import { MedicineCheck } from './MedicineCheck.jsx';
 import { About, Datasets, Limitations, Methodology, Overview, Results } from './Screens.jsx';
 
@@ -91,7 +92,7 @@ function YourData() {
   );
 }
 
-const SCREENS = { overview: Overview, medicine: MedicineCheck, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
+const SCREENS = { overview: Overview, medicine: MedicineCheck, cases: Cases, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
 
 /** True while the browser says it has no connection. */
 function useOffline() {
@@ -123,7 +124,8 @@ export function Link({ to, children, ...rest }) {
     e.preventDefault();
     if (to !== window.location.pathname) window.history.pushState(null, '', to);
     window.dispatchEvent(new Event('govmed:navigate'));
-    window.scrollTo(0, 0);
+    const hash = to.split('#')[1];
+    if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView(), 0); else window.scrollTo(0, 0);
   };
   return <a href={to} onClick={go} {...rest}>{children}</a>;
 }

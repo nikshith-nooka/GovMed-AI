@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const paths = ['/', '/medicine-check', '/results', '/methodology', '/datasets', '/limitations', '/about', '/your-data', '/no-such-page'];
+const paths = ['/', '/cases', '/cases?id=medqa_test_0013', '/methodology#learn-h', '/medicine-check', '/results', '/methodology', '/datasets', '/limitations', '/about', '/your-data', '/no-such-page'];
 
 for (const scheme of ['light', 'dark']) {
   test(`axe: no serious or critical issue on any screen (${scheme})`, async ({ page }) => {

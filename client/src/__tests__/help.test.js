@@ -28,6 +28,7 @@ const QUESTIONS = [
 // Added with the new features; same rule: written before the run, reported.
 const NEW_FEATURES = [
   ['How does the medicine check work?', 'medcheck'],
+  ['Can I see what the pipeline answered on one question?', 'cases'],
 ];
 
 // 10 held-out questions, written after the tuning above and never tuned on (first and only run: see the log line).
