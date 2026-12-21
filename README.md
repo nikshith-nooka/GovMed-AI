@@ -272,6 +272,29 @@ uv run uvicorn src.api.server:app --port 8000
 The API reference is at <http://localhost:8000/docs>. Without an API key the API runs in a labelled demo mode that uses a
 keyword-based generator (not AI); benchmark runs refuse it.
 
+### Local clinician workspace (this machine only)
+
+The original clinician workspace (case entry, the pipeline at a governance level you pick, the differential with every
+check's alerts), the experiment runner and the other researcher pages live in `client/workspace/`. They run **only on
+your own machine**: they are never built into or deployed with govmed.nikshith.cv, and CI runs
+`npm run check:public` to fail the build if any workspace route or component reaches the public `dist/`.
+
+```bash
+uv run uvicorn src.api.server:app --host 127.0.0.1 --port 8000   # terminal 1: the API, with your key from .env
+cd client && npm ci && npm run workspace                          # terminal 2: http://127.0.0.1:5173/clinician
+```
+
+**Every live case or experiment run calls your model provider with your key and costs money per call** (several calls
+per case: up to 6 at G4 closed loop, more with re-checks). Estimate tokens, cost and time first, without calling any
+model:
+
+```bash
+uv run govbench --benchmark benchmarks/medqa_300.json --dry-run --provider groq
+```
+
+If you set `GOVBENCH_API_TOKEN`, enter it with the key icon in the workspace's top bar. It is kept only in that tab's
+memory, never in browser storage; re-enter it after a reload. Set `GOVBENCH_API_URL` to point the workspace at another API address.
+
 **Docker:** `docker compose up govbench-dashboard` serves the same API on port 8000, with keys and the API token
 read from `.env`. The port is open to your network, so set `GOVBENCH_API_TOKEN` first. `results/` and `benchmarks/` are
 mounted from the repository.
