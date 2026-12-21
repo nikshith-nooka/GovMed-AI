@@ -27,3 +27,5 @@ test-results
 playwright-report
 coverage
 .wrangler
+dist-workspace
+workspace-build-check
