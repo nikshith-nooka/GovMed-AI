@@ -1,5 +1,5 @@
 // Writes each screen's first view into the built HTML (dist/index.html, dist/<screen>.html, dist/404.html), so the
-// browser paints text before the 118 kB script has loaded (#26: LCP was all render delay). public/boot.js loads that
+// browser paints text before the 118 kB script has loaded (#26: LCP was all render delay). scripts/boot.js loads that
 // script after the first paint, and src/main.jsx hydrates: React adopts these nodes rather than drawing new ones (new
 // nodes would count as a later, larger paint). The CSP has no 'unsafe-inline' for styles, so the charts' style
 // attributes move to a generated stylesheet. Run by `npm run build` after `vite build`.
@@ -13,6 +13,13 @@ const dist = join(root, 'dist');
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const entry = template.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
 if (!entry || !template.includes('<div id="root"></div>')) throw new Error('dist/index.html has no module entry or no empty #root: run vite build first.');
+
+// The loader, with the entry written in (a hashed file, so a cached copy never points at an old entry).
+const bootTemplate = readFileSync(join(import.meta.dirname, 'boot.js'), 'utf8');
+const boot = bootTemplate.replace("'__APP_ENTRY__'", JSON.stringify(entry[1]));
+if (boot === bootTemplate) throw new Error("scripts/boot.js has no '__APP_ENTRY__' to fill in.");
+const bootFile = `assets/boot-${createHash('sha256').update(boot).digest('hex').slice(0, 8)}.js`;
+writeFileSync(join(dist, bootFile), boot);
 
 const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 try {
@@ -35,7 +42,8 @@ try {
     const out = template
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(titleOf(path))}</title>`)
       .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(DESCRIPTIONS[page] || 'This page does not exist on GovBench-Clinical.')}"`)
-      .replace(entry[0], `<script src="/boot.js" data-src="${entry[1]}" defer></script>`)
+      // data-src is only for public/sw.js, which caches the files the home page names
+      .replace(entry[0], `<script src="/${bootFile}" data-src="${entry[1]}" defer></script>`)
       .replace('<div id="root"></div>', `<div id="root" data-page="${page ?? ''}" inert>${html}</div>`); // live once React has adopted it (App.jsx)
     done.push([path === '/' ? 'index.html' : `${path.slice(1)}.html`, out]);
   }

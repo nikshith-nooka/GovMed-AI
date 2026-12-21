@@ -22,7 +22,7 @@ test('every screen is in its HTML before any script runs, with no inline style t
     expect(titleIn(html), path).toMatch(title);
     expect(html, path).toContain(`>${h1}</h1>`);
     expect(html, path).not.toMatch(/ style="/);
-    expect(html, path).not.toContain('<script type="module"'); // the app starts from /boot.js after the first paint
+    expect(html, path).not.toContain('<script type="module"'); // the app starts from assets/boot-*.js after the first paint
   }
 });
 
