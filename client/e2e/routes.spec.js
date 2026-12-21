@@ -130,3 +130,16 @@ test('fonts and theme: Plex Sans for text, Plex Mono for numbers, dark mode pers
   await page.reload();
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(245, 248, 252)');
 });
+
+test('the body font is preloaded once and used (no late swap moving the page, #27)', async ({ page, browserName }) => {
+  await page.goto('/medicine-check');
+  const href = await page.locator('link[rel="preload"][as="font"]').getAttribute('href');
+  expect(href).toMatch(/^\/assets\/ibm-plex-sans-latin-wght-normal-.*\.woff2$/);
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('16px "IBM Plex Sans Variable"'))).toBe(true);
+  // A crossorigin mismatch would download it twice. Playwright's WebKit fetches a preloaded font again for @font-face
+  // even when the modes match, so the count is checked in Chromium (what Lighthouse measures) and Firefox only.
+  if (browserName === 'webkit') return;
+  const fetched = await page.evaluate((h) => performance.getEntriesByType('resource').filter((e) => e.name.endsWith(h)).length, href);
+  expect(fetched).toBe(1);
+});
