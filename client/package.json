@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run --coverage",
     "e2e": "playwright test",
-    "deploy": "vite build && node cloudflare/prepare.mjs && npx wrangler@4 deploy --config .cloudflare/wrangler.json --message \"commit $(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo ' + uncommitted changes')\""
+    "deploy": "vite build && node cloudflare/prepare.mjs && npx wrangler@4 deploy --config .cloudflare/wrangler.json --message \"commit $(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo ' + uncommitted changes')\"",
+    "workspace": "vite --config workspace/vite.config.js",
+    "check:public": "node scripts/check-public-build.mjs"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.1",
@@ -25,8 +27,11 @@
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
+    "chart.js": "^4.6.3",
     "jsdom": "^26.1.0",
+    "lucide-react": "^1.94.0",
     "oxlint": "^1.98.0",
+    "react-chartjs-2": "^5.3.1",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }
