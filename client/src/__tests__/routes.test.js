@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { DESCRIPTIONS, NAV, PATHS, TITLES, pageOf, titleOf } from '../pages.js';
+import { DESCRIPTIONS, NAV_LINKS, PATHS, TITLES, pageOf, titleOf } from '../pages.js';
 import { APP_ROUTES } from '../../cloudflare/routes.js';
 
 const paths = Object.values(PATHS).sort();
@@ -20,7 +20,7 @@ describe('routes', () => {
     for (const page of Object.keys(PATHS)) {
       expect(TITLES[page], page).toBeTruthy();
       expect(DESCRIPTIONS[page]?.length, page).toBeGreaterThan(50);
-      expect(NAV.some(([k]) => k === page), page).toBe(true);
+      expect(NAV_LINKS.filter(([k]) => k === page), page).toHaveLength(1);
     }
   });
   it('anything else is not a screen', () => {
@@ -32,7 +32,8 @@ describe('routes', () => {
   it('a trailing slash opens the same screen, and titles', () => {
     expect(pageOf('/results/')).toBe('results');
     expect(titleOf('/')).toBe(TITLES.overview);
-    expect(titleOf('/results')).toBe('Results · GovBench-Clinical');
+    expect(titleOf('/results')).toBe('Benchmarks · GovBench-Clinical');
+    expect(titleOf('/governance')).toBe('Governance framework · GovBench-Clinical');
     expect(titleOf('/admin')).toBe('Page not found · GovBench-Clinical');
   });
 });

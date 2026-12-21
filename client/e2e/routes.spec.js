@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 const screens = [
-  ['/', /^GovBench-Clinical: do safety checks/, 'Do safety checks make medical AI more accurate?'],
-  ['/cases', /^Try a case · /, 'Try a case'],
+  ['/', /^GovBench-Clinical: do safety checks/, 'Inside the science of Clinical AI.'],
+  ['/governance', /^Governance framework · /, 'Governance framework'],
+  ['/cases', /^Case explorer · /, 'Case explorer'],
   ['/medicine-check', /^Medicine safety check \(educational\) · /, 'Medicine safety check'],
-  ['/results', /^Results · GovBench-Clinical$/, 'Results'],
+  ['/results', /^Benchmarks · GovBench-Clinical$/, 'Benchmarks'],
   ['/methodology', /^Methodology · /, 'Methodology'],
   ['/datasets', /^Datasets and licences · /, 'Datasets and licences'],
   ['/limitations', /^Limitations · /, 'Limitations'],
@@ -41,11 +42,14 @@ const openMenu = async (page) => { const b = page.getByRole('button', { name: 'O
 test('menu links change the address, back and forward work', async ({ page }) => {
   await page.goto('/');
   await openMenu(page);
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Datasets' }).click();
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await nav.getByRole('button', { name: 'Research' }).click();
+  await expect(nav.getByRole('button', { name: 'Research' })).toHaveAttribute('aria-expanded', 'true');
+  await nav.getByRole('link', { name: 'Datasets and licences' }).click();
   await expect(page).toHaveURL(/\/datasets$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Datasets and licences' })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1, name: /Do safety checks/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Inside the science of Clinical AI.' })).toBeVisible();
   await page.goForward();
   await expect(page.getByRole('heading', { level: 1, name: 'Datasets and licences' })).toBeVisible();
 });
@@ -64,6 +68,43 @@ test('the negative results stay visible', async ({ page }) => {
   await expect(page.locator('main')).toContainText('not significant');
 });
 
+test('every main-menu entry and the Explore buttons reach a real screen', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Explore Research' })).toHaveAttribute('href', '/results');
+  await expect(page.getByRole('link', { name: 'Explore Platform' }).first()).toHaveAttribute('href', '/cases');
+  await openMenu(page);
+  for (const [name, path] of [['Governance', '/governance'], ['Benchmarks', '/results'], ['Case Explorer', '/cases'], ['Medicine Safety', '/medicine-check'], ['Methodology', '/methodology']]) {
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true })).toHaveAttribute('href', path);
+  }
+  const hrefs = await page.locator('.bento-card a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(hrefs.map((h) => h.split('?')[0])).toEqual(['/cases', '/governance', '/results', '/medicine-check', '/cases', '/methodology']);
+});
+
+test('the pipeline shows which checks each level runs', async ({ page }) => {
+  await page.goto('/governance');
+  const flow = page.locator('.pl-flow').first();
+  await page.getByRole('button', { name: /^G2/ }).first().click();
+  await expect(flow.getByRole('button', { name: /Simulated attending review.*Runs/ })).toBeVisible();
+  await expect(flow.getByRole('button', { name: /Grounding verifier.*Not run at G2/ })).toBeVisible();
+  await expect(flow.getByRole('button', { name: /Re-check.*Not run at G2/ })).toBeVisible();
+  await page.getByRole('button', { name: /^G0/ }).first().click();
+  await expect(flow.getByRole('button', { name: /Conditional revision.*Not run at G0/ })).toBeVisible();
+  await expect(flow.getByRole('button', { name: /fixed rules.*Runs/ })).toBeVisible();
+});
+
+test('benchmark explorer switches charts and keeps level order', async ({ page }) => {
+  await page.goto('/results');
+  const rows = page.locator('.explorer [data-chart-row]');
+  await expect(rows).toHaveCount(6);
+  expect(await rows.evaluateAll((r) => r.map((x) => x.dataset.chartRow))).toEqual(['V1', 'V2-CL', 'V3-CL', 'V4-CL', 'V5', 'V5-CL']);
+  await page.getByRole('button', { name: 'Difference from no checks' }).click();
+  await expect(rows).toHaveCount(5);
+  await page.getByRole('button', { name: 'Revisions fixed and broken' }).click();
+  await expect(page.locator('.explorer')).toContainText('39 broke');
+  await rows.first().focus();
+  await expect(rows.first()).toBeFocused();
+});
+
 const INPUTS = { '/about': 1, '/cases': 1, '/medicine-check': 5 }; // help box; case search; medicine check (3 lists + 2 numbers)
 test('sign-in only on the review pages; inputs only where a feature needs them', async ({ page }) => {
   for (const [path] of screens) {
@@ -80,12 +121,12 @@ test('fonts and theme: Plex Sans for text, Plex Mono for numbers, dark mode pers
   expect(await font('td.n')).toMatch(/IBM Plex Mono/);
   await page.getByRole('radio', { name: 'Dark' }).click();
   await page.reload();
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(17, 19, 23)');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(11, 19, 36)');
   page.once('dialog', (d) => d.accept());
   await page.goto('/your-data');
   await page.getByRole('button', { name: 'Delete all GovBench data in this browser' }).click();
   await expect(page.getByRole('status')).toContainText('Deleted');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.reload();
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(247, 247, 245)');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(245, 248, 252)');
 });

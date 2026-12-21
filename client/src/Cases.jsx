@@ -4,9 +4,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ErrorText, Link } from './App.jsx';
 import { CHECKS, fileUrl } from './data.js';
+import { CHECK_NAMES, LEVEL, stagesFor } from './levels.js';
 
-export const LEVEL = { V1: 'G0', 'V2-CL': 'G1', 'V3-CL': 'G2', 'V4-CL': 'G3', V5: 'G4', 'V5-CL': 'G4' };
-export const CHECK_NAMES = { verifier: 'Grounding verifier', safety: 'Safety validator', consistency: 'Consistency checker', attending: 'Simulated attending review' };
+export { CHECK_NAMES, LEVEL };
 const PAGE = 30;
 
 export const OUTCOMES = {
@@ -53,6 +53,14 @@ function useQueryId() {
   return id;
 }
 
+/** Placeholder blocks while a file loads; the words are read out, the blocks are decoration. */
+const Skeleton = ({ label, rows = 3 }) => (
+  <div className="skeleton">
+    <p role="status" className="small muted">{label}</p>
+    {Array.from({ length: rows }, (_, i) => <div key={i} className="sk-block" aria-hidden="true"><i /><i /><i /></div>)}
+  </div>
+);
+
 const LoadError = ({ what, retry }) => (
   <ErrorText title={`Could not load ${what}`}>
     This needs the internet the first time; questions you have opened before work offline. <button type="button" className="btn" onClick={retry}>Try again</button>
@@ -71,10 +79,12 @@ export function Cases() {
   }, [attempt]);
   return (
     <>
-      <h1>Try a case</h1>
+      <header className="page-head">
+        <h1>Case explorer</h1>
+      </header>
       <Label />
       {error && <LoadError what="the question list" retry={() => setAttempt((a) => a + 1)} />}
-      {!error && !index && <p role="status">Loading the question list…</p>}
+      {!error && !index && <Skeleton label="Loading the question list…" rows={4} />}
       {index && (id ? <CaseDetail index={index} id={id} /> : <CaseList index={index} />)}
     </>
   );
@@ -141,6 +151,58 @@ function SaveOffline({ index }) {
 }
 
 const Verdict = ({ ok }) => (ok ? <span className="ok">✓ Right</span> : <span className="bad">✗ Wrong</span>);
+const Ans = ({ a, keyLetter }) => <><b className="num">{a || 'none'}</b> <Verdict ok={!!a && a === keyLetter} /></>;
+
+/** One stored run, stage by stage, in the order the pipeline ran them. Stages this configuration does not run say so. */
+function RunStages({ r, q }) {
+  const s = stagesFor(r.v);
+  const firstLost = r.revised && !r.first_answer;
+  const first = r.revised ? r.first_answer : r.answer;
+  const byCheck = (c) => r.flags.filter((f) => f.check === c);
+  const check = (c) => {
+    const fl = byCheck(c);
+    return (
+      <li key={c} className={`stage st-${c}${s[c] ? '' : ' st-off'}`}>
+        <h4>{CHECK_NAMES[c]}{c === 'attending' && <span className="tag">a language model, not a human</span>}</h4>
+        {!s[c] ? <p className="small muted">Not run at {s.level}.</p>
+          : fl.length === 0 ? <p className="small muted">No flag raised.</p>
+            : <ul>{fl.map((f, i) => <li key={i}>{f.text}</li>)}</ul>}
+      </li>
+    );
+  };
+  return (
+    <ol className="stages">
+      <li className="stage st-agent"><h4>Research agent</h4><p className="small muted">Structured the question. Its output is not kept in the replay files.</p></li>
+      <li className="stage st-agent">
+        <h4>Diagnosis agent: first answer</h4>
+        <p>{firstLost ? <span className="muted">Not stored for this run.</span> : <Ans a={first} keyLetter={q.key} />}</p>
+        {r.why && <p className="small"><strong>Its stated reason:</strong> {r.why}</p>}
+      </li>
+      <li className="stage-group">
+        <p className="stage-group-label">Checks, in parallel</p>
+        <ol className="stage-par">{check('verifier')}{check('safety')}{check('consistency')}</ol>
+      </li>
+      {check('attending')}
+      <li className={`stage st-loop${s.revision ? '' : ' st-off'}`}>
+        <h4>Revision</h4>
+        {!s.revision && <p className="small muted">{r.v === 'V1' ? 'No checks, so no revision.' : 'Open loop: checks only add warnings; no revision.'}</p>}
+        {s.revision && !r.revised && <p className="small muted">No serious concern, so no revision was asked for.</p>}
+        {s.revision && r.revised && (
+          <>
+            {r.triggers?.length > 0 && <><p className="small"><strong>Why a revision was asked for:</strong></p><ul>{r.triggers.map((t, i) => <li key={i}>{t}</li>)}</ul></>}
+            <p>{r.outcome ? <>{r.first_answer || 'none'} → {r.answer || 'none'}: {OUTCOME_TEXT[r.outcome]}.</> : 'Revised (first answer not stored).'}</p>
+            {s.recheck && <p className="small muted">The level's {[s.verifier && 'grounding verifier', s.safety && 'safety validator'].filter(Boolean).join(' and ')} then re-checked the revised answer.</p>}
+          </>
+        )}
+      </li>
+      <li className="stage st-rules">
+        <h4>Fixed rules</h4>
+        {r.rules.length ? <ul>{r.rules.map((t) => <li key={t}>{t}</li>)}</ul> : <p className="small muted">No rule fired.</p>}
+      </li>
+      <li className="stage st-final"><h4>Final stored answer</h4><p><Ans a={r.answer} keyLetter={q.key} /> <span className="small muted">Key: {q.key}</span></p></li>
+    </ol>
+  );
+}
 const OUTCOME_TEXT = { fixed: 'the revision fixed the answer', broke: 'the revision broke the answer', same: 'the revision kept the same answer', changed: 'the revision changed one wrong answer to another' };
 
 function CaseDetail({ index, id }) {
@@ -156,21 +218,22 @@ function CaseDetail({ index, id }) {
       .then((c) => alive && (setQ(c.find((x) => x.id === id)), setError(null))).catch(() => alive && setError(true));
     return () => { alive = false; };
   }, [row, id, attempt]);
-  useEffect(() => { document.title = row ? `Question ${row.n} · Try a case · GovBench-Clinical` : 'Question not found · GovBench-Clinical'; }, [row]);
+  useEffect(() => { document.title = row ? `Question ${row.n} · Case explorer · GovBench-Clinical` : 'Question not found · GovBench-Clinical'; }, [row]);
   const back = <p><Link to="/cases">← All questions</Link></p>;
   if (!row) return <>{back}<ErrorText title="Question not found">There is no question with the id "{id.slice(0, 60)}". Pick one from the list.</ErrorText></>;
   if (error) return <>{back}<LoadError what="this question" retry={() => setAttempt((a) => a + 1)} /></>;
-  if (!q) return <>{back}<p role="status">Loading question {row.n}…</p></>;
+  if (!q) return <>{back}<Skeleton label={`Loading question ${row.n}…`} rows={3} /></>;
   return (
     <article className="case" aria-labelledby="case-h">
       {back}
       <h2 id="case-h">Question {q.source_index} <span className="tag">{q.step}</span></h2>
-      <p className="case-q">{q.question}</p>
+      <div className="panel case-panel"><p className="case-q">{q.question}</p>
       <ul className="options" aria-label="Options">
         {Object.entries(q.options).map(([k, v]) => (
           <li key={k} className={k === q.key ? 'key' : ''}><strong>{k}.</strong> {v}{k === q.key && <strong className="ok"> ✓ answer key</strong>}</li>
         ))}
-      </ul>
+      </ul></div>
+      <p className="baseline-call">Baseline ({LEVEL.V1}, no checks) answered <Ans a={q.runs.find((r) => r.v === 'V1')?.answer} keyLetter={q.key} /></p>
       <h3>What each configuration answered</h3>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Answers by configuration (scrolls sideways on small screens)">
         <table>
@@ -188,18 +251,12 @@ function CaseDetail({ index, id }) {
           </tbody>
         </table>
       </div>
-      <h3>What the checks flagged</h3>
+      <h3>Stage by stage</h3>
+      <p className="small muted">Open a configuration to see each stage it ran. Stages it does not run are marked.</p>
       {q.runs.map((r) => (
         <details key={r.v} className="run">
-          <summary>{LEVEL[r.v]} · {r.v}: {r.flags.length} flag{r.flags.length === 1 ? '' : 's'}{r.rules.length ? `, ${r.rules.length} rule alert${r.rules.length === 1 ? '' : 's'}` : ''}</summary>
-          {r.flags.length === 0 && <p className="muted">{r.v === 'V1' ? 'No checks run at this level.' : 'No check raised a flag.'}</p>}
-          {Object.entries(CHECK_NAMES).map(([c, name]) => {
-            const fl = r.flags.filter((f) => f.check === c);
-            return fl.length ? <div key={c}><h4>{name}</h4><ul>{fl.map((f, i) => <li key={i}>{f.text}</li>)}</ul></div> : null;
-          })}
-          {r.rules.length > 0 && <><h4>Fixed rules</h4><ul>{r.rules.map((t) => <li key={t}>{t}</li>)}</ul></>}
-          {r.triggers?.length > 0 && <><h4>Why a revision was asked for</h4><ul>{r.triggers.map((t, i) => <li key={i}>{t}</li>)}</ul></>}
-          {r.why && <><h4>The model's stated reason</h4><p>{r.why}</p></>}
+          <summary><span className="lv">{LEVEL[r.v]}</span> {r.v}: {r.flags.length} flag{r.flags.length === 1 ? '' : 's'}{r.rules.length ? `, ${r.rules.length} rule alert${r.rules.length === 1 ? '' : 's'}` : ''} <Verdict ok={r.correct} /></summary>
+          <RunStages r={r} q={q} />
         </details>
       ))}
       <p className="source">Source: <a href={fileUrl('results/medqa_paired.db')}>results/medqa_paired.db</a> (latest run per question and configuration), built by <a href={fileUrl('scripts/build_replay.py')}>scripts/build_replay.py</a>. Long texts are shortened. Question text: MedQA-USMLE (Jin et al., 2021), <Link to="/datasets">MIT / CC BY 4.0</Link>.</p>

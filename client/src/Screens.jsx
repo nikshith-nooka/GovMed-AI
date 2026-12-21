@@ -3,9 +3,14 @@
 import { useState } from 'react';
 import { ErrorText, Link } from './App.jsx';
 import { ask, REPORT_URL } from './help.js';
-import { Learn } from './Learn.jsx';
+import { BrainArt, CapsuleArt, DocsArt, HeroAnatomy, MicroscopeArt, ShieldArt } from './Art.jsx';
+import { AccuracyChart, DiffChart, MiniAccuracy, RevisionChart } from './Charts.jsx';
+import EXAMPLES from './learn_examples.json';
+import { LEVELS } from './levels.js';
+import { Pipeline } from './Pipeline.jsx';
+import { RULES } from './rules.js';
 import {
-  accuracyRows, alwaysAlert, aurocRange, baseline, bestSingle, closedAll, closedEffect, closedTest, CHECKS, fileUrl, int,
+  accuracyRows, alwaysAlert, aurocRange, baseline, bestSingle, closedEffect, closedTest, CHECKS, fileUrl, int,
   majorityGap, metrics, num, pct, pval, report, REPO,
 } from './data.js';
 
@@ -20,7 +25,7 @@ function SourceNote({ files }) {
 }
 
 const NoAdvice = () => (
-  <div className="notice">
+  <div className="notice" role="note">
     <strong>Research results only.</strong> This site shows how a research pipeline scored on exam questions. It gives no
     medical advice, does not diagnose or treat anyone, and has no feature that answers medical questions.
   </div>
@@ -48,43 +53,117 @@ export function AccuracyTable() {
   );
 }
 
+/** The negative findings, every number from results/*.json. */
+function Findings() {
+  const closest = bestSingle.find((r) => r.within_run_fixed > r.within_run_broken);
+  return (
+    <ul className="findings">
+      <li>The pipeline beats the trivial majority-class baseline by <N>{num(majorityGap * 100, 1)}</N> percentage points (<N>{pct(baseline.accuracy)}</N> vs <N>{pct(metrics.baselines.majority_class.accuracy)}</N>).</li>
+      <li>
+        Feeding all checks back as a revision <strong>lowered</strong> accuracy from <N>{pct(closedEffect.accuracy_open)}</N> to <N>{pct(closedEffect.accuracy_closed)}</N>:
+        revisions fixed <N>{closedEffect.within_run_fixed}</N> answers and broke <N>{closedEffect.within_run_broken}</N> (exact McNemar p = <N>{pval(closedTest.mcnemar_exact_p)}</N>;
+        after Holm correction over all <N>{report.multiple_comparisons.family_size}</N> paired tests p = <N>{pval(closedTest.mcnemar_exact_p_holm)}</N>, so not significant).
+      </li>
+      <li>No single check helped significantly; the closest was {CHECKS[closest?.variant_id] || 'none'} (sign test p = <N>{pval(closest?.sign_test_p)}</N>).</li>
+      <li>No governance signal tells right answers from wrong ones much better than chance: AUROC <N>{num(aurocRange[0])}</N> to <N>{num(aurocRange[1])}</N> (<N>{num(0.5, 1)}</N> is chance).</li>
+      <li>The safety validator raised at least one alert on <N>{pct(alwaysAlert[0].fire_rate)}</N> of runs, so an alert says nothing about whether an answer is wrong.</li>
+    </ul>
+  );
+}
+
+const BENTO = [
+  ['b-brain', BrainArt, 'Clinical Intelligence', 'Follow one real exam question through the pipeline: the first answer, what each check said and whether the revision helped.', `/cases?id=${EXAMPLES['V5-CL'].fixed.id}`, 'Open a stored case'],
+  ['b-shield', ShieldArt, 'Governance Framework', `Five levels, ${LEVELS[0].g} to ${LEVELS[LEVELS.length - 1].g}. See which checks each level runs and when a revision is allowed.`, '/governance', 'See the five levels'],
+  ['b-chart', MiniAccuracy, 'Benchmark Explorer', 'Accuracy for every level with 95% intervals, against random and majority baselines.', '/results', 'Explore the benchmarks'],
+  ['b-capsule', CapsuleArt, 'Medicine Safety', `Try the ${RULES.length} fixed contraindication rules in your browser. Educational, not a drug database.`, '/medicine-check', 'Check medicines'],
+  ['b-docs', DocsArt, 'Case Replay', `All ${metrics.dataset.n} questions with every stored answer, flag and revision. Nothing is run again.`, '/cases', 'Browse the cases'],
+  ['b-scope', MicroscopeArt, 'Research Methodology', 'Sampling, scoring, statistics, and how to reproduce every number without calling a model.', '/methodology', 'Read the methodology'],
+];
+
 export function Overview() {
+  const levels = LEVELS.length;
+  const glance = [
+    [metrics.dataset.n, 'MedQA-USMLE questions', `sampled with seed ${metrics.dataset.seed} from the ${metrics.dataset.split} split`],
+    [levels, 'governance levels', `${LEVELS[0].g} to ${LEVELS[levels - 1].g}, ${metrics.variants.length} stored configurations`],
+    [int(metrics.runs), 'stored runs', 'every question at every configuration'],
+    [RULES.length, 'fixed safety rules', 'run at every level, never change the answer'],
+  ];
   return (
     <>
-      <h1>Do safety checks make medical AI more accurate?</h1>
-      <p className="lede">
-        GovBench-Clinical is a measurement audit of a multi-agent language-model pipeline. It adds governance checks
-        (a grounding verifier, a safety validator, a simulated attending review) one at a time and measures what each
-        one changes, on the same questions, against simple baselines.
-      </p>
+      <section className="hero" aria-labelledby="hero-h">
+        <div className="hero-text">
+          <p className="chip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>The GovBench-Clinical study</p>
+          <h1 id="hero-h">Inside the science of Clinical AI.</h1>
+          <p className="hero-lede">Investigating how governance, verification and clinical safeguards influence multi-agent medical reasoning.</p>
+          <p className="btns"><Link to="/results" className="btn btn-primary btn-lg">Explore Research</Link><Link to="/cases" className="btn btn-glass btn-lg">Explore Platform</Link></p>
+        </div>
+        <div className="hero-art"><HeroAnatomy /></div>
+      </section>
       <NoAdvice />
 
-      <div className="grid">
-        <div className="card stat"><span className="big num">{pct(baseline.accuracy)}</span>No checks (V1), the ungoverned pipeline</div>
-        <div className="card stat"><span className="big num">{pct(closedAll.accuracy)}</span>All checks feeding back a revision (V5-CL)</div>
-        <div className="card stat"><span className="big num">{pct(metrics.baselines.majority_class.accuracy)}</span>Majority-class baseline: always answer "{metrics.baselines.majority_class.answer}"</div>
-      </div>
+      <section className="glance" aria-labelledby="glance-h" data-reveal>
+        <div className="glance-head">
+          <h2 id="glance-h">Research at a glance</h2>
+          <p className="muted">Counts read from the committed results files. Nothing here is live.</p>
+        </div>
+        <dl>
+          {glance.map(([n, what, note]) => (
+            <div key={what}><dt>{what}</dt><dd><span className="num">{n}</span><span className="small muted">{note}</span></dd></div>
+          ))}
+        </dl>
+      </section>
 
-      <h2>Main result</h2>
-      <AccuracyTable />
-      <SourceNote files={['results/metrics.json', 'results/medqa_paired.db', 'scripts/rescore_medqa.py']} />
+      <section className="bento" aria-labelledby="bento-h">
+        <h2 id="bento-h" className="sr-only">Explore the platform</h2>
+        {BENTO.map(([cls, Art, title, text, to, cta]) => (
+          <article key={cls} className={`bento-card ${cls}`} data-reveal>
+            <div className="b-art"><Art /></div>
+            <div className="b-text">
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <Link to={to} className="b-link">{cta}</Link>
+            </div>
+          </article>
+        ))}
+      </section>
 
-      <h2>What the numbers say</h2>
-      <ul className="prose">
-        <li>The pipeline beats the trivial majority-class baseline by <N>{num(majorityGap * 100, 1)}</N> percentage points (<N>{pct(baseline.accuracy)}</N> vs <N>{pct(metrics.baselines.majority_class.accuracy)}</N>).</li>
-        <li>
-          Feeding all checks back as a revision <strong>lowered</strong> accuracy from <N>{pct(closedEffect.accuracy_open)}</N> to <N>{pct(closedEffect.accuracy_closed)}</N>:
-          revisions fixed <N>{closedEffect.within_run_fixed}</N> answers and broke <N>{closedEffect.within_run_broken}</N> (exact McNemar p = <N>{pval(closedTest.mcnemar_exact_p)}</N>;
-          after Holm correction over all <N>{report.multiple_comparisons.family_size}</N> paired tests p = <N>{pval(closedTest.mcnemar_exact_p_holm)}</N>, so not significant).
-        </li>
-        <li>No single check helped significantly; the closest was {CHECKS[bestSingle.find((r) => r.within_run_fixed > r.within_run_broken)?.variant_id] || 'none'} (sign test p = <N>{pval(bestSingle.find((r) => r.within_run_fixed > r.within_run_broken)?.sign_test_p)}</N>).</li>
-        <li>No governance signal tells right answers from wrong ones much better than chance: AUROC <N>{num(aurocRange[0])}</N> to <N>{num(aurocRange[1])}</N> (<N>{num(0.5, 1)}</N> is chance).</li>
-        <li>The safety validator raised at least one alert on <N>{pct(alwaysAlert[0].fire_rate)}</N> of runs, so an alert says nothing about whether an answer is wrong.</li>
-      </ul>
-      <p className="btns"><Link to="/results" className="btn btn-primary">See every table</Link> <Link to="/cases" className="btn">Try a case: see one question</Link> <Link to="/methodology#learn-h" className="btn">Learn how each check works</Link></p>
+      <section id="pipeline" className="panel" aria-labelledby="pipe-h" data-reveal>
+        <div className="section-head">
+          <h2 id="pipe-h">How a question moves through the pipeline</h2>
+          <p className="muted">Choose a governance level. Stages that level does not run are dimmed. The attending review is simulated by a language model, not a human.</p>
+        </div>
+        <Pipeline />
+      </section>
 
-      <h2>Where each result comes from</h2>
-      <SourceLabels />
+      <section id="findings" aria-labelledby="find-h" className="findings-wrap">
+        <div className="section-head">
+          <h2 id="find-h">What we measured</h2>
+          <p className="muted">Governance did not make the pipeline more accurate. The negative results stay on the front page.</p>
+        </div>
+        <div className="split">
+          <div className="panel"><AccuracyChart compact /></div>
+          <div className="panel prose"><h3>What the numbers say</h3><Findings /></div>
+        </div>
+        <h3>Main result</h3>
+        <AccuracyTable />
+        <SourceNote files={['results/metrics.json', 'results/medqa_paired.db', 'scripts/rescore_medqa.py']} />
+        <p className="btns"><Link to="/results" className="btn btn-primary">See every table</Link> <Link to="/cases" className="btn">Open the case explorer</Link> <Link to="/governance#learn-h" className="btn">Learn how each check works</Link></p>
+      </section>
+
+      <section aria-labelledby="tr-h" className="transparency" data-reveal>
+        <div className="section-head">
+          <h2 id="tr-h">Transparency, built in</h2>
+          <p className="muted">How the study was run, what it cannot show, and where every number comes from.</p>
+        </div>
+        <ul className="tr-grid">
+          <li><h3><Link to="/methodology">Methodology</Link></h3><p>Objectives, setup, scoring, statistics and how to reproduce the results.</p></li>
+          <li><h3><Link to="/datasets">Datasets and licences</Link></h3><p>Where the questions come from, their licences, and what is not shown.</p></li>
+          <li><h3><Link to="/limitations">Limitations</Link></h3><p>One model, exam questions, no clinician validation, a simulated attending.</p></li>
+          <li><h3><Link to="/about">Provenance</Link></h3><p>Every table is tested against the results files in the repository.</p></li>
+        </ul>
+        <h3>Where each result comes from</h3>
+        <SourceLabels />
+      </section>
     </>
   );
 }
@@ -111,12 +190,16 @@ export function Results() {
   const r = report;
   return (
     <>
-      <h1>Results</h1>
-      <p className="lede">
+      <header className="page-head">
+        <h1>Benchmarks</h1>
+        <p className="lede">
         Paired study: <N>{metrics.dataset.n}</N> MedQA-USMLE questions × <N>{metrics.variants.length}</N> configurations = <N>{int(metrics.runs)}</N> stored runs,
         one model ({metrics.model.join(', ')}). Every closed-loop run starts from the baseline's own stored first answer, so the comparisons are paired.
-      </p>
+        </p>
+      </header>
       <NoAdvice />
+      <BenchmarkExplorer />
+      <Provenance />
 
       <h2>1. Accuracy against baselines</h2>
       <AccuracyTable />
@@ -145,7 +228,7 @@ export function Results() {
       <SourceNote files={['results/rigor_report_medqa_paired.json']} />
 
       <h2>3. What the closed-loop revisions did</h2>
-      <p>Real examples of a revision fixing and breaking an answer are under <Link to="/methodology#learn-h">How each check works</Link>; every question is in <Link to="/cases">Try a case</Link>.</p>
+      <p>Real examples of a revision fixing and breaking an answer are under <Link to="/governance#learn-h">How each check works</Link>; every question is in the <Link to="/cases">Case explorer</Link>.</p>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
         <table>
           <thead><tr><th>Configuration</th><th className="n">Runs revised</th><th className="n">Fixed</th><th className="n">Broke</th><th className="n">Sign test p</th></tr></thead>
@@ -213,41 +296,107 @@ export function Results() {
   );
 }
 
+const VIEWS = [['accuracy', 'Accuracy', AccuracyChart], ['difference', 'Difference from no checks', DiffChart], ['revisions', 'Revisions fixed and broken', RevisionChart]];
+
+/** One chart at a time, chosen with a segmented control. The tables below show the same numbers. */
+function BenchmarkExplorer() {
+  const [view, setView] = useState('accuracy');
+  const Chart = VIEWS.find(([k]) => k === view)[2];
+  return (
+    <section className="panel explorer" aria-labelledby="explorer-h">
+      <div className="explorer-head">
+        <h2 id="explorer-h">Benchmark explorer</h2>
+        <div role="group" aria-label="Chart" className="seg seg-sm">
+          {VIEWS.map(([k, label]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)}>{label}</button>)}
+        </div>
+      </div>
+      <Chart />
+      <p className="small muted">Hover or focus a row for details. Every number is also in the tables below.</p>
+    </section>
+  );
+}
+
+function Provenance() {
+  return (
+    <dl className="prov">
+      <div><dt>Dataset</dt><dd>{metrics.dataset.name}, <N>{metrics.dataset.n}</N> of <N>{int(metrics.dataset.split_size)}</N> {metrics.dataset.split} questions</dd></div>
+      <div><dt>Model</dt><dd>{metrics.model.join(', ')}</dd></div>
+      <div><dt>Stored runs</dt><dd><N>{int(metrics.runs)}</N></dd></div>
+      <div><dt>Report generated</dt><dd className="num">{typeof report.generated_at === 'number' ? new Date(report.generated_at * 1000).toISOString().slice(0, 10) : String(report.generated_at).slice(0, 10)}</dd></div>
+      <div><dt>Files</dt><dd><Src path="results/metrics.json" />, <Src path="results/rigor_report_medqa_paired.json" /></dd></div>
+    </dl>
+  );
+}
+
+const METHOD_TOC = [['objectives', 'Objectives'], ['setup', 'Setup'], ['configurations', 'Governance configurations'], ['medqa', 'MedQA questions'],
+  ['metrics', 'Scoring and metrics'], ['baselines', 'Baselines'], ['statistics', 'Statistics'], ['negative', 'Negative findings'], ['limits', 'Limitations'],
+  ['reproduce', 'Reproducibility'], ['provenance', 'Licensing and provenance']];
+
 export function Methodology() {
   return (
-    <div className="prose">
-      <h1>Methodology</h1>
-      <p className="lede">Full protocol: <Src path="docs/EXPERIMENT_PROTOCOL.md" />. Metric definitions: <Src path="docs/METRIC_DEFINITIONS.md" />.</p>
-      <h2>Configurations</h2>
-      <p>Every configuration runs a research agent (structures the question) and a diagnosis agent (answers it). Then:</p>
-      <div className="table-wrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
-        <table>
-          <thead><tr><th>Id</th><th>Checks</th></tr></thead>
-          <tbody>{metrics.variants.map((v) => <tr key={v.variant_id}><td className="num">{v.variant_id}</td><td>{v.checks}</td></tr>)}</tbody>
-        </table>
+    <>
+      <header className="page-head">
+        <h1>Methodology</h1>
+        <p className="lede">Full protocol: <Src path="docs/EXPERIMENT_PROTOCOL.md" />. Metric definitions: <Src path="docs/METRIC_DEFINITIONS.md" />.</p>
+      </header>
+      <div className="doc">
+        <nav className="toc" aria-label="On this page">
+          <ol>{METHOD_TOC.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ol>
+        </nav>
+        <div className="prose">
+          <section id="objectives"><h2>Objectives</h2>
+            <p>Measure whether governance checks (a grounding verifier, a safety validator, a consistency checker and a simulated attending review) change the accuracy of a multi-agent language-model pipeline, on the same questions, against simple baselines. The study reports what it finds, including negative results.</p>
+          </section>
+          <section id="setup"><h2>Setup</h2>
+            <p>One pretrained model, {metrics.model.join(', ')}, through a hosted API. Nothing is trained here. <N>{metrics.dataset.n}</N> questions × <N>{metrics.variants.length}</N> configurations = <N>{int(metrics.runs)}</N> stored runs. Every closed-loop run starts from the baseline's own stored first answer, so the comparisons are paired.</p>
+          </section>
+          <section id="configurations"><h2>Governance configurations</h2>
+            <p>Every configuration runs a research agent (structures the question) and a diagnosis agent (answers it). Then:</p>
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
+              <table>
+                <thead><tr><th>Id</th><th>Checks</th></tr></thead>
+                <tbody>{metrics.variants.map((v) => <tr key={v.variant_id}><td className="num">{v.variant_id}</td><td>{v.checks}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <p><strong>Open loop</strong> (V5): checks only add warnings; the answer is the baseline's. <strong>Closed loop</strong> (-CL): a serious concern (a hallucination flag, a HIGH or CRITICAL safety flag, a severe inconsistency or a revision request) sends the answer back for exactly one revision, and the checks run again on it.</p>
+            <p>Which stages run at each level, with real examples of each check: <Link to="/governance">Governance framework</Link>.</p>
+          </section>
+          <section id="medqa"><h2>MedQA questions</h2>
+            <p>
+              <N>{metrics.dataset.n}</N> questions sampled from the <N>{int(metrics.dataset.split_size)}</N>-question {metrics.dataset.split} split of {metrics.dataset.name},
+              with <code>{metrics.dataset.sampler}</code> and seed <N>{metrics.dataset.seed}</N>. The original options and answer key are kept. Agents never see the key.
+            </p>
+          </section>
+          <section id="metrics"><h2>Scoring and metrics</h2>
+            <p>{metrics.task}. An empty, unparseable or ambiguous answer counts as wrong. There is no partial credit and no abstention. The report also measures revisions fixed and broken, how well each alert separates right from wrong answers (AUROC), calibration of the model's stated confidence, and cost per question.</p>
+          </section>
+          <section id="baselines"><h2>Baselines</h2>
+            <ul>
+              <li><strong>Majority class:</strong> {metrics.baselines.majority_class.what}.</li>
+              <li><strong>Random:</strong> {metrics.baselines.uniform_random.what}.</li>
+              <li><strong>Stronger baseline:</strong> V1, the same pipeline with no checks. Every other configuration is compared with it on the same questions.</li>
+            </ul>
+          </section>
+          <section id="statistics"><h2>Statistics</h2>
+            <p>Exact McNemar tests on paired right/wrong outcomes, sign tests on the answers each revision fixed or broke, Wilson intervals for accuracy, Holm correction across the report's <N>{report.multiple_comparisons.family_size}</N> paired tests, and a power analysis for the paired design.</p>
+          </section>
+          <section id="negative"><h2>Negative findings</h2>
+            <Findings />
+          </section>
+          <section id="limits"><h2>Limitations</h2>
+            <ul>{report.limitations.slice(0, 3).map((l) => <li key={l}>{l}</li>)}</ul>
+            <p><Link to="/limitations">Every limitation</Link></p>
+          </section>
+          <section id="reproduce"><h2>Reproducibility</h2>
+            <p>Re-score without calling any model: <code>python3 scripts/rescore_medqa.py</code> (writes <Src path="results/metrics.json" /> and fails if it differs from the report). Full re-analysis: <code>uv run govbench-rigor</code>. Re-running the model needs an API key and costs money; it was not re-run for this site.</p>
+          </section>
+          <section id="provenance"><h2>Licensing and provenance</h2>
+            <p>Question text: MedQA-USMLE (Jin et al., 2021), see <Link to="/datasets">Datasets and licences</Link>. Code: MIT. Where each result comes from:</p>
+            <SourceLabels />
+          </section>
+        </div>
       </div>
-      <p><strong>Open loop</strong> (V5): checks only add warnings; the answer is the baseline's. <strong>Closed loop</strong> (-CL): a serious concern (a hallucination flag, a HIGH or CRITICAL safety flag, a severe inconsistency or a revision request) sends the answer back for exactly one revision, and the checks run again on it.</p>
-      <Learn />
-      <h2>Questions</h2>
-      <p>
-        <N>{metrics.dataset.n}</N> questions sampled from the <N>{int(metrics.dataset.split_size)}</N>-question {metrics.dataset.split} split of {metrics.dataset.name},
-        with <code>{metrics.dataset.sampler}</code> and seed <N>{metrics.dataset.seed}</N>. The original options and answer key are kept. Agents never see the key.
-      </p>
-      <h2>Scoring</h2>
-      <p>{metrics.task}. An empty, unparseable or ambiguous answer counts as wrong. There is no partial credit and no abstention.</p>
-      <h2>Baselines</h2>
-      <ul>
-        <li><strong>Majority class:</strong> {metrics.baselines.majority_class.what}.</li>
-        <li><strong>Random:</strong> {metrics.baselines.uniform_random.what}.</li>
-        <li><strong>Stronger baseline:</strong> V1, the same pipeline with no checks. Every other configuration is compared with it on the same questions.</li>
-      </ul>
-      <h2>Statistics</h2>
-      <p>Exact McNemar tests on paired right/wrong outcomes, sign tests on the answers each revision fixed or broke, Wilson intervals for accuracy, Holm correction across the report's paired tests, and a power analysis for the paired design.</p>
-      <h2>Reproduce</h2>
-      <p>Re-score without calling any model: <code>python3 scripts/rescore_medqa.py</code> (writes <Src path="results/metrics.json" /> and fails if it differs from the report). Full re-analysis: <code>uv run govbench-rigor</code>. Re-running the model needs an API key and costs money; it was not re-run for this site.</p>
-      <h2>Where each result comes from</h2>
-      <SourceLabels />
-    </div>
+    </>
   );
 }
 
@@ -263,7 +412,7 @@ export function Datasets() {
               <td>MedQA-USMLE, 4 options (Jin et al., 2021). Original: <a href="https://github.com/jind11/MedQA">jind11/MedQA</a>. Copy used: <a href="https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options">GBaker/MedQA-USMLE-4-options</a></td>
               <td><N>{metrics.dataset.n}</N> test questions, seed <N>{metrics.dataset.seed}</N>: <Src path="benchmarks/medqa_300.json" /></td>
               <td>Original repository: MIT (its LICENSE file, checked 21 Dec 2026; the README asks users of the data to cite the paper, which this page does). Hugging Face copy: tagged CC BY 4.0 by its uploader (checked the same day). Both allow sharing with attribution.</td>
-              <td>Yes: all results, and the questions, options and answer key on <Link to="/cases">Try a case</Link>, credited to Jin et al.</td>
+              <td>Yes: all results, and the questions, options and answer key in the <Link to="/cases">Case explorer</Link>, credited to Jin et al.</td>
             </tr>
             <tr>
               <td>Mixed 150-case set (MedQA, <a href="https://github.com/pubmedqa/pubmedqa">PubMedQA</a>, MedDialog): <Src path="benchmarks/curated_sample.json" /></td>
@@ -314,6 +463,8 @@ export function About() {
       </ul>
       <h2>Synthetic data</h2>
       <p>None of the results shown here are synthetic. Some columns in the older 150-case database were filled in by a script rather than measured; the analysis excludes them and this site does not show them.</p>
+      <h2>Illustrations</h2>
+      <p>The logo, the anatomy figure and every illustration on this site are original SVG drawn in code for this project (<Src path="client/src/Art.jsx" />). No stock photos, no AI-generated images and no third-party artwork are used.</p>
       <h2>Model card</h2>
       <p><Src path="docs/MODEL_CARD.md" /></p>
       <h2>Authors</h2>

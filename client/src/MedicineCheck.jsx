@@ -1,6 +1,6 @@
 // /medicine-check: the 14 fixed contraindication rules (src/rules.js, a tested port of src/clinical/rules.py), run in
 // this browser. Nothing typed here is sent anywhere or stored.
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { ErrorText } from './App.jsx';
 import { fileUrl } from './data.js';
 import { CONDITION_NAMES, MEDICINE_NAMES, RULES, caseFromForm, evaluateRules } from './rules.js';
@@ -49,6 +49,54 @@ function ListInput({ label, hint, suggestions, values, setValues, max = 12 }) {
   );
 }
 
+// One input per rule that makes it fire (src/__tests__/medicine.test.jsx checks each fires exactly its own rule).
+// The catalogue below shows what the rule itself says for that input: nothing in it is written by hand.
+export const RULE_EXAMPLES = {
+  nsaid_renal: { medicines: ['ibuprofen'], conditions: ['chronic kidney disease'] },
+  nsaid_anticoagulant: { medicines: ['ibuprofen', 'warfarin'] },
+  nsaid_ulcer: { medicines: ['naproxen'], conditions: ['peptic ulcer'] },
+  metformin_renal: { medicines: ['metformin'], egfr: '25' },
+  acei_arb_hyperkalemia: { medicines: ['lisinopril'], potassium: '6.1' },
+  acei_arb_pregnancy: { medicines: ['losartan'], conditions: ['pregnancy'] },
+  beta_blocker_asthma: { medicines: ['propranolol'], conditions: ['asthma attack'] },
+  thrombolysis_bleeding: { medicines: ['alteplase'], conditions: ['intracranial hemorrhage'] },
+  penicillin_allergy: { medicines: ['amoxicillin'], allergies: ['penicillin'] },
+  qt_interaction: { medicines: ['azithromycin', 'haloperidol'] },
+  aminoglycoside_renal: { medicines: ['gentamicin'], conditions: ['acute kidney injury'] },
+  methotrexate_trimethoprim: { medicines: ['methotrexate', 'bactrim'] },
+  pde5_nitrate: { medicines: ['sildenafil', 'nitroglycerin'] },
+  triptan_cad: { medicines: ['sumatriptan'], conditions: ['coronary artery disease'] },
+};
+const describeInput = (e) => [...e.medicines, ...(e.conditions || []), ...(e.allergies || []).map((a) => `${a} allergy`),
+  e.egfr && `eGFR ${e.egfr}`, e.potassium && `potassium ${e.potassium}`].filter(Boolean).join(' + ');
+
+function RuleCatalogue({ onTry }) {
+  return (
+    <section aria-labelledby="cat-h" className="catalogue">
+      <h2 id="cat-h">The {RULES.length} rules</h2>
+      <p>Each rule below shows one input that triggers it and what the rule says for that input. These {RULES.length} rules are <strong>not a comprehensive drug interaction database</strong>: they cover a few well-known hazards only.</p>
+      <ul className="rule-cat">
+        {RULES.map((rule) => {
+          const ex = RULE_EXAMPLES[rule.rule_id];
+          const a = evaluateRules(caseFromForm(ex)).alerts.find((x) => x.rule_id === rule.rule_id);
+          return (
+            <li key={rule.rule_id} className={`rule-card sev-${a.severity.toLowerCase()}`}>
+              <h3>{rule.title}</h3>
+              <dl>
+                <div><dt>Example input</dt><dd>{describeInput(ex)} <span className="tag">{SEV[a.severity]}</span></dd></div>
+                <div><dt>Explanation</dt><dd>{a.description}</dd></div>
+                <div><dt>Warning</dt><dd>{a.action}</dd></div>
+                <div><dt>Source</dt><dd>{rule.reference}</dd></div>
+              </dl>
+              <button type="button" className="btn btn-sm" aria-label={`Try this example: ${rule.title}`} onClick={() => onTry(ex)}>Try this example</button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 const SEV = { CRITICAL: 'Critical', HIGH: 'High', MEDIUM: 'Medium', LOW: 'Low' };
 
 export function MedicineCheck() {
@@ -60,10 +108,18 @@ export function MedicineCheck() {
   const ready = medicines.length > 0;
   const { alerts } = evaluateRules(caseFromForm({ medicines, conditions, allergies, egfr, potassium }));
   const reset = () => { setMedicines([]); setConditions([]); setAllergies([]); setEgfr(''); setPotassium(''); };
+  const out = useRef(null);
+  const tryExample = (e) => {
+    setMedicines(e.medicines); setConditions(e.conditions || []); setAllergies(e.allergies || []); setEgfr(e.egfr || ''); setPotassium(e.potassium || '');
+    out.current?.scrollIntoView?.({ block: 'start' });
+    out.current?.focus({ preventScroll: true });
+  };
   return (
     <div className="prose">
-      <h1>Medicine safety check</h1>
-      <p className="lede">An educational look at the fixed rules the research pipeline runs on every case. Add medicines, and any conditions or allergies, to see which rules would warn.</p>
+      <header className="page-head">
+        <h1>Medicine safety check</h1>
+        <p className="lede">An educational look at the fixed rules the research pipeline runs on every case. Add medicines, and any conditions or allergies, to see which rules would warn.</p>
+      </header>
       <div className="notice" role="note">
         <strong>Not medical advice.</strong> This checks only {RULES.length} fixed rules. It is not a drug-interaction database and
         cannot say a combination is safe: no warning here does <em>not</em> mean no risk. Before you start, stop or change any medicine,
@@ -86,7 +142,7 @@ export function MedicineCheck() {
       </form>
 
       <section aria-labelledby="mc-out" aria-live="polite">
-        <h2 id="mc-out">What the rules say</h2>
+        <h2 id="mc-out" tabIndex={-1} ref={out}>What the rules say</h2>
         {!ready && <p className="muted">Add at least one medicine.</p>}
         {ready && alerts.length === 0 && (
           <p><strong>None of the {RULES.length} rules fired.</strong> That does not mean this combination is safe: the rules cover only a few well-known hazards. Ask a pharmacist.</p>
@@ -104,6 +160,7 @@ export function MedicineCheck() {
           </ol>
         )}
       </section>
+      <RuleCatalogue onTry={tryExample} />
       <h2>How this works</h2>
       <p>The same {RULES.length} rules live in <a href={fileUrl('src/clinical/rules.py')}>src/clinical/rules.py</a>. This page runs a JavaScript copy, and a test feeds both the same corpus of more than 1,800 inputs and fails if any answer differs.</p>
     </div>

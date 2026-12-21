@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { MedicineCheck } from '../MedicineCheck.jsx';
+import { MedicineCheck, RULE_EXAMPLES } from '../MedicineCheck.jsx';
+import { RULES, caseFromForm, evaluateRules } from '../rules.js';
 
 afterEach(cleanup);
 const add = (label, value) => {
@@ -20,7 +21,7 @@ describe('/medicine-check', () => {
     add('medicines', 'warfarin');
     const out = screen.getByRole('region', { name: 'What the rules say' }) || document;
     expect(within(out).getByText('NSAID with anticoagulant (incl. warfarin + NSAID)')).toBeTruthy();
-    fireEvent.change(screen.getByLabelText(/eGFR/), { target: { value: '22' } });
+    fireEvent.change(screen.getByRole('spinbutton', { name: /eGFR/ }), { target: { value: '22' } });
     expect(within(out).getByText('NSAID with renal impairment')).toBeTruthy();
     expect(within(out).getAllByText('Critical').length).toBe(1);
     fireEvent.click(screen.getByRole('button', { name: 'Clear everything' }));
@@ -42,5 +43,23 @@ describe('/medicine-check', () => {
     render(<MedicineCheck />);
     add('medicines', '<img src=x onerror=alert(1)>');
     expect(document.querySelector('img')).toBeNull();
+  });
+  it('lists all 14 rules, each with an example that fires exactly that rule, and says it is not a database', () => {
+    expect(Object.keys(RULE_EXAMPLES).sort()).toEqual(RULES.map((r) => r.rule_id).sort());
+    for (const [id, ex] of Object.entries(RULE_EXAMPLES)) {
+      expect(evaluateRules(caseFromForm(ex)).alerts.map((a) => a.rule_id), id).toEqual([id]);
+    }
+    const { container } = render(<MedicineCheck />);
+    const cards = container.querySelectorAll('.rule-card');
+    expect(cards).toHaveLength(RULES.length);
+    for (const c of cards) expect(c.textContent).toMatch(/Example input.*Explanation.*Warning.*Source/s);
+    expect(container.querySelector('.catalogue').textContent).toMatch(/not a comprehensive drug interaction database/);
+  });
+  it('"Try this example" fills the form and the rule fires', () => {
+    render(<MedicineCheck />);
+    fireEvent.click(screen.getByRole('button', { name: /Try this example: PDE5 inhibitor with nitrate/ }));
+    const out = screen.getByRole('heading', { name: 'What the rules say' }).parentElement;
+    expect(within(out).getByText('PDE5 inhibitor with nitrate')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Remove sildenafil' })).toBeTruthy();
   });
 });

@@ -21,12 +21,12 @@ test('try a case: search, filter, open, back', async ({ page }) => {
   await page.reload();
   await expect(page.getByRole('heading', { name: /Question 13/ })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1, name: 'Try a case' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Case explorer' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });
 
 test('learn examples open the stored question', async ({ page }) => {
-  await page.goto('/methodology');
+  await page.goto('/governance');
   const link = page.locator('#learn-h ~ .card a[href^="/cases?id="]').first();
   const href = await link.getAttribute('href');
   await link.click();

@@ -17,9 +17,13 @@ const PAIRS = [
   ['ink', 'page'], ['ink', 'card'], ['ink', 'soft'], ['ink-2', 'page'], ['ink-2', 'card'], ['ink-2', 'soft'],
   ['accent', 'page'], ['accent', 'card'], ['accent', 'soft'], ['accent-hover', 'card'], ['accent-hover', 'soft'],
   ['on-accent', 'accent'], ['on-accent', 'accent-hover'], ['danger', 'card'], ['danger', 'danger-soft'], ['ok', 'page'], ['ok', 'card'],
+  // the redesign: lavender chips and cards, violet text, and button text on both ends of every button gradient
+  ['ink', 'lavender'], ['ink-2', 'lavender'], ['accent', 'lavender'], ['violet-ink', 'page'], ['violet-ink', 'card'], ['violet-ink', 'lavender'],
+  ['violet-ink', 'soft'], ['on-accent', 'grad-a'], ['on-accent', 'grad-b'], ['on-accent', 'grad-a-hover'], ['on-accent', 'grad-b-hover'],
+  ['ok', 'soft'], ['page', 'ink'],
 ];
 
-describe('Ledger colours meet WCAG AA', () => {
+describe('GovMed colours meet WCAG AA', () => {
   for (const [mode, sel] of [['light', ':root'], ['dark', '.dark']]) {
     it(`${mode}: every text pair is at least 4.5:1`, () => {
       const t = tokens(sel);
@@ -27,9 +31,20 @@ describe('Ledger colours meet WCAG AA', () => {
       expect(failing.map(([n, r]) => `${n} ${r.toFixed(2)}`)).toEqual([]);
     });
   }
-  it('uses the GovMed accent and the shared error colours', () => {
-    expect([tokens(':root').accent, tokens('.dark').accent]).toEqual(['#A2306B', '#D46EA3']);
+  it('uses the brief\'s palette and the shared error colours', () => {
+    const l = tokens(':root');
+    expect([l.blue, l.ink, l.violet, l.cyan, l.page, l.card, l.lavender]).toEqual(['#3979C9', '#172B4D', '#8062D5', '#70CFE0', '#F5F8FC', '#FFFFFF', '#F0EBFF']);
     expect([tokens(':root').danger, tokens('.dark').danger]).toEqual(['#B42318', '#FF8A7A']);
-    expect([tokens(':root').page, tokens(':root').card, tokens('.dark').page, tokens('.dark').card]).toEqual(['#F7F7F5', '#FFFFFF', '#111317', '#181B20']);
+    expect([tokens('.dark').page, tokens('.dark').card]).toEqual(['#0B1324', '#121C33']);
+  });
+  it('raw brand blue cannot carry white text, so buttons use the darkened stops', () => {
+    expect(ratio('#FFFFFF', '#3979C9')).toBeLessThan(4.5);
+    expect(tokens(':root')['grad-a']).not.toBe('#3979C9');
+  });
+  it('theme.js and App.jsx paint the same page colours as styles.css', () => {
+    for (const f of ['public/theme.js', 'src/App.jsx']) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).toContain(`'${tokens('.dark').page}' : '${tokens(':root').page}'`);
+    }
   });
 });

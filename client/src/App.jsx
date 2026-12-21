@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DESCRIPTIONS, NAV, PATHS, pageOf, titleOf } from './pages.js';
+import { Logo } from './Art.jsx';
+import { Governance } from './Pipeline.jsx';
 import { REPO } from './data.js';
 import { Cases } from './Cases.jsx';
 import { Review, ReviewerData } from './Review.jsx';
@@ -17,7 +19,7 @@ function readTheme() {
 export function applyTheme(choice) {
   const dark = choice === 'dark' || (choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', dark);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111317' : '#F7F7F5');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B1324' : '#F5F8FC');
 }
 
 function ThemeToggle() {
@@ -32,9 +34,14 @@ function ThemeToggle() {
     return () => m.removeEventListener('change', on);
   }, [choice]);
   return (
-    <div className="theme" role="radiogroup" aria-label="Theme">
-      {[['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([c, label]) => (
-        <button key={c} type="button" role="radio" aria-checked={choice === c} onClick={() => setChoice(c)}>{label}</button>
+    <div className="theme-switch" role="radiogroup" aria-label="Theme">
+      {[['system', 'Auto', 'M12 3a9 9 0 1 0 0 18V3Z'], ['light', 'Light', 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'],
+        ['dark', 'Dark', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z']].map(([c, label, d]) => (
+        <button key={c} type="button" role="radio" aria-checked={choice === c} aria-label={label} title={label} onClick={() => setChoice(c)}>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill={c === 'system' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            {c === 'system' && <circle cx="12" cy="12" r="9" fill="none" />}<path d={d} />
+          </svg>
+        </button>
       ))}
     </div>
   );
@@ -54,12 +61,12 @@ export function ErrorText({ title, children }) {
 
 function NotFound() {
   return (
-    <>
+    <div className="prose">
       <p className="num muted">404</p>
       <h1>There's nothing on this page</h1>
       <ErrorText title="Page not found">The address may be mistyped, or the page has moved. This site has no admin pages. Invited clinician reviewers sign in on the Clinician review page.</ErrorText>
-      <Link to="/" className="btn btn-primary">Go to the overview</Link>
-    </>
+      <Link to="/" className="btn btn-primary">Go to the home page</Link>
+    </div>
   );
 }
 
@@ -82,7 +89,7 @@ function YourData() {
   return (
     <div className="prose">
       <h1>Your data</h1>
-      <p>The public site has no accounts, no analytics and no tracking. Reading results, Try a case, the Medicine check and the help box all work inside your browser and send nothing you type to a server.</p>
+      <p>The public site has no accounts, no analytics and no tracking. Reading results, the Case explorer, the Medicine safety check and the help box all work inside your browser and send nothing you type to a server.</p>
       <p>Your browser also keeps a copy of the site's own files (not your data) so it works offline; clearing this site's data in your browser settings removes it.</p>
       <p>The only thing it keeps about you is your theme choice (Light or Dark), in this browser's local storage under the name <code>{THEME_KEY}</code>. Choosing Auto removes it.</p>
       <p>Stored right now: <strong>{stored.length ? stored.join(', ') : 'nothing'}</strong>.</p>
@@ -94,7 +101,7 @@ function YourData() {
   );
 }
 
-const SCREENS = { overview: Overview, medicine: MedicineCheck, cases: Cases, review: Review, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
+const SCREENS = { overview: Overview, governance: Governance, medicine: MedicineCheck, cases: Cases, review: Review, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
 
 /** True while the browser says it has no connection. */
 function useOffline() {
@@ -124,12 +131,61 @@ export function Link({ to, children, ...rest }) {
   const go = (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    document.documentElement.classList.add('navigated'); // page transitions only after the first screen
     if (to !== window.location.pathname) window.history.pushState(null, '', to);
     window.dispatchEvent(new Event('govmed:navigate'));
     const hash = to.split('#')[1];
     if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView(), 0); else window.scrollTo(0, 0);
   };
   return <a href={to} onClick={go} {...rest}>{children}</a>;
+}
+
+/** A menu group that opens as a dropdown (a disclosure button and a list of links). */
+function NavGroup({ group, page, path }) {
+  const [openAt, setOpenAt] = useState(null); // closes when the address changes
+  const open = openAt === path;
+  const ref = useRef(null);
+  const current = group.items.some(([k]) => k === page);
+  useEffect(() => {
+    if (!open) return undefined;
+    const away = (e) => { if (!ref.current?.contains(e.target)) setOpenAt(null); };
+    const esc = (e) => { if (e.key === 'Escape') { setOpenAt(null); ref.current?.querySelector('button')?.focus(); } };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const id = `dd-${group.label.toLowerCase()}`;
+  return (
+    <div className={`dd${open ? ' open' : ''}`} ref={ref} onBlur={(e) => { if (!ref.current?.contains(e.relatedTarget)) setOpenAt(null); }}>
+      <button type="button" className={`nav-item${current ? ' current' : ''}`} aria-expanded={open} aria-controls={id} onClick={() => setOpenAt(open ? null : path)}>
+        {group.label}
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+      </button>
+      <ul id={id} className="dd-panel">
+        {group.items.map(([key, label, hash = '']) => (
+          <li key={key}><Link to={PATHS[key] + hash} aria-current={page === key ? 'page' : undefined}>{label}</Link></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const FOOT = [
+  ['Research', [['results', 'Benchmarks'], ['governance', 'Governance framework'], ['limitations', 'Limitations'], ['review', 'Clinician review']]],
+  ['Platform', [['cases', 'Case explorer'], ['medicine', 'Medicine safety check'], ['about', 'Questions about this site']]],
+  ['Transparency', [['methodology', 'Methodology'], ['datasets', 'Datasets and licences'], ['data', 'Your data']]],
+];
+
+/** Scroll reveals: marks [data-reveal] blocks as they enter the screen. Off with reduced motion or no IntersectionObserver. */
+function useReveal(path) {
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('reveal'); return undefined; }
+    root.classList.add('reveal');
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [path]);
 }
 
 export default function App() {
@@ -141,29 +197,46 @@ export default function App() {
     document.title = titleOf(path);
     document.querySelector('meta[name="description"]')?.setAttribute('content', DESCRIPTIONS[page] || 'This page does not exist on GovBench-Clinical.');
   }, [path, page]);
+  useReveal(path);
   const offline = useOffline();
   const Screen = page ? SCREENS[page] : NotFound;
   return (
     <>
       <a className="skip" href="#content">Skip to content</a>
       <header className="top">
-        <div className="bar">
-          <Link to="/" className="brand"><img src="/favicon.svg" alt="" />GovBench-Clinical</Link>
-          <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="main-nav" onClick={() => setMenuAt(menu ? null : path)}>{menu ? 'Close menu' : 'Open menu'}</button>
+        <div className="pill">
+          <Link to="/" className="brand"><Logo size={30} /><span>GovMed <b>AI</b></span></Link>
           <nav id="main-nav" aria-label="Main" className={`main${menu ? ' open' : ''}`}>
-            {NAV.map(([key, label]) => (
-              <Link key={key} to={PATHS[key]} aria-current={page === key ? 'page' : undefined}>{label}</Link>
-            ))}
+            {NAV.map((n) => (Array.isArray(n)
+              ? <Link key={n[0]} to={PATHS[n[0]]} className="nav-item" aria-current={page === n[0] ? 'page' : undefined}>{n[1]}</Link>
+              : <NavGroup key={n.label} group={n} page={page} path={path} />))}
+            <Link to="/cases" className="btn btn-primary nav-cta">Explore Platform</Link>
           </nav>
           <ThemeToggle />
+          <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="main-nav" onClick={() => setMenuAt(menu ? null : path)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={menu ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            <span>{menu ? 'Close menu' : 'Open menu'}</span>
+          </button>
         </div>
       </header>
       {offline && <p className="offline" role="status">You are offline. Everything on this site still works; the GitHub links need internet.</p>}
-      <main id="content"><Screen /></main>
+      <main id="content" className={page === 'overview' ? 'wide' : ''}><div className="page" key={path}><Screen /></div></main>
       <footer>
-        <div className="bar">
-          Research results only. Not medical advice: nothing here diagnoses, treats or answers medical questions.
-          {' '}Works offline after your first visit. Source and data: <a href={REPO}>GitHub</a>. MIT licence.
+        <div className="foot">
+          <div className="foot-brand">
+            <Link to="/" className="brand"><Logo size={28} /><span>GovMed <b>AI</b></span></Link>
+            <p>The GovBench-Clinical study: does adding governance checks to a multi-agent clinical language-model pipeline change its accuracy?</p>
+            <p className="foot-note">Research results only. Not medical advice: nothing here diagnoses, treats or answers medical questions.</p>
+          </div>
+          {FOOT.map(([title, links]) => (
+            <nav key={title} aria-label={`${title} links`} className="foot-col">
+              <h2>{title}</h2>
+              <ul>{links.map(([k, l]) => <li key={k}><Link to={PATHS[k]}>{l}</Link></li>)}</ul>
+            </nav>
+          ))}
+        </div>
+        <div className="foot-bar">
+          Works offline after your first visit. Source and data: <a href={REPO}>GitHub</a>. MIT licence. Illustrations are original artwork drawn for this site.
         </div>
       </footer>
     </>

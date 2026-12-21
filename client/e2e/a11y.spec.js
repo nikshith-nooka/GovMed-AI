@@ -1,10 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const paths = ['/', '/cases', '/cases?id=medqa_test_0013', '/methodology#learn-h', '/medicine-check', '/review', '/results', '/methodology', '/datasets', '/limitations', '/about', '/your-data', '/no-such-page'];
+const paths = ['/', '/cases', '/cases?id=medqa_test_0013', '/governance', '/governance#learn-h', '/medicine-check', '/review', '/results', '/methodology', '/datasets', '/limitations', '/about', '/your-data', '/no-such-page'];
 
 for (const scheme of ['light', 'dark']) {
   test(`axe: no serious or critical issue on any screen (${scheme})`, async ({ page }) => {
+    test.slow(); // 14 screens in one test; WebKit iPads pass 30 s when every project runs at once
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     const found = [];
     for (const p of paths) {

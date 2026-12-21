@@ -3,6 +3,7 @@
 // src/__tests__/routes.test.js fails if the three differ.
 export const PATHS = {
   overview: '/',
+  governance: '/governance',
   cases: '/cases',
   medicine: '/medicine-check',
   results: '/results',
@@ -14,16 +15,22 @@ export const PATHS = {
   data: '/your-data',
 };
 
+// The main menu: plain links, and groups that open as dropdowns. Every screen appears once.
 export const NAV = [
-  ['overview', 'Overview'], ['cases', 'Try a case'], ['medicine', 'Medicine check'], ['results', 'Results'], ['methodology', 'Methodology'], ['datasets', 'Datasets'],
-  ['limitations', 'Limitations'], ['about', 'About'], ['review', 'Clinician review'], ['data', 'Your data'],
+  { label: 'Research', items: [['overview', 'Findings at a glance', '#findings'], ['limitations', 'Limitations'], ['datasets', 'Datasets and licences'], ['review', 'Clinician review']] },
+  ['governance', 'Governance'], ['results', 'Benchmarks'], ['cases', 'Case Explorer'], ['medicine', 'Medicine Safety'], ['methodology', 'Methodology'],
+  { label: 'About', items: [['about', 'About this site'], ['data', 'Your data']] },
 ];
+
+/** Every [page, label] in the menu, groups flattened. */
+export const NAV_LINKS = NAV.flatMap((n) => (Array.isArray(n) ? [n] : n.items));
 
 export const TITLES = {
   overview: 'GovBench-Clinical: do safety checks make medical AI safer?',
-  cases: 'Try a case',
+  governance: 'Governance framework',
+  cases: 'Case explorer',
   medicine: 'Medicine safety check (educational)',
-  results: 'Results',
+  results: 'Benchmarks',
   review: 'Clinician review',
   methodology: 'Methodology',
   datasets: 'Datasets and licences',
@@ -34,6 +41,7 @@ export const TITLES = {
 
 export const DESCRIPTIONS = {
   overview: 'Results of a measurement audit: whether governance checks in a multi-agent language-model pipeline change accuracy on 300 MedQA questions, with baselines. No medical advice.',
+  governance: 'Which checks each governance level G0 to G4 runs, the simulated attending review, closed-loop revision and re-check, with real stored examples of each check.',
   cases: 'Pick one of the 300 MedQA questions and see what the pipeline answered at every governance level, what each check flagged and whether a revision fixed or broke the answer. Stored runs only.',
   medicine: 'Enter medicines, conditions and allergies to see which of the 14 fixed contraindication rules warn. Runs in your browser; not medical advice.',
   review: 'Invited clinicians sign in to rate the 50 fixed research outputs of the clinician-review protocol. Accounts by invitation only; reviewer identity is self-declared.',

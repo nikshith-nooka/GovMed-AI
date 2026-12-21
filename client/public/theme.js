@@ -4,5 +4,5 @@
   try { c = localStorage.getItem('govmed_theme'); } catch (e) {}
   var dark = c === 'dark' || (c !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', dark);
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#111317' : '#F7F7F5');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0B1324' : '#F5F8FC');
 })();

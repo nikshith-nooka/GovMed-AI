@@ -215,9 +215,10 @@ reviewers only, on Cloudflare D1 through the site's Worker.
 
 | Page | Shows |
 |---|---|
-| `/` | Accuracy against random and majority-class baselines, headline findings, source of each result |
-| `/results` | Paired tests vs no checks, revisions fixed/broken, alert AUROC, calibration, cost, power |
-| `/methodology` | Configurations, sampling, scoring, statistics, how to reproduce |
+| `/` | Research at a glance, the interactive pipeline, accuracy chart against random and majority-class baselines, headline findings, source of each result |
+| `/governance` | Which checks each level G0–G4 runs (interactive), revision and re-check, real stored examples of each check |
+| `/results` | Benchmark explorer charts (accuracy with intervals, difference from no checks, revisions), then paired tests, revisions fixed/broken, alert AUROC, calibration, cost, power |
+| `/methodology` | Objectives, setup, configurations, sampling, scoring, statistics, negative findings, limitations, how to reproduce, provenance |
 | `/cases` | Try a case: search and filter the 300 questions; one question's answers, flags and revisions at every level |
 | `/medicine-check` | The 14 rules on medicines, conditions and allergies you enter (educational; 112 for emergencies in India) |
 | `/datasets` | Sources, licences (MedQA licence checked 21 Dec 2026), and why the 150-case set is not shown |

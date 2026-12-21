@@ -1,8 +1,10 @@
 // Every number on the site must be the one in the committed results files.
 import { describe, expect, it, afterEach } from 'vitest';
-import { cleanup, render, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
-import { Overview, Results } from '../Screens.jsx';
+import { Methodology, Overview, Results } from '../Screens.jsx';
+import { Governance } from '../Pipeline.jsx';
+import { RULES } from '../rules.js';
 
 const load = (name) => JSON.parse(readFileSync(`../results/${name}`, 'utf8'));
 const metrics = load('metrics.json');
@@ -44,13 +46,57 @@ describe('numbers come from results/', () => {
     within(container).getAllByText(pct(metrics.baselines.majority_class.accuracy));
   });
   it('no result is typed into the screens by hand', () => {
-    for (const f of ['src/Screens.jsx', 'src/App.jsx']) {
+    for (const f of ['src/Screens.jsx', 'src/App.jsx', 'src/Charts.jsx', 'src/Pipeline.jsx', 'src/Art.jsx', 'src/MedicineCheck.jsx']) {
       const src = readFileSync(f, 'utf8');
       const text = [...src.matchAll(/>([^<>{}]+)</g)].map((m) => m[1]).join('\n');
       // Allowed: the interval level ("95% interval") and a licence version ("CC BY 4.0"); neither is a result.
       const found = (text.match(/\d+\.\d+|\d+\s?%/g) || []).filter((m) => !['95%', '4.0'].includes(m));
       expect(found, f).toEqual([]);
     }
+  });
+  it('research at a glance = the results files (no live or invented counts)', () => {
+    const { container } = render(<Overview />);
+    const facts = Object.fromEntries([...container.querySelectorAll('.glance dl > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd .num').textContent]));
+    expect(facts).toEqual({
+      'MedQA-USMLE questions': String(metrics.dataset.n),
+      'governance levels': String(new Set(['G0', 'G1', 'G2', 'G3', 'G4']).size),
+      'stored runs': metrics.runs.toLocaleString('en-US'),
+      'fixed safety rules': String(RULES.length),
+    });
+    expect(metrics.runs).toBe(metrics.dataset.n * metrics.variants.length);
+    expect(RULES).toHaveLength(14);
+  });
+  it('charts show the results files, in level order, with the baselines and intervals', () => {
+    const { container } = render(<Results />);
+    const rows = [...container.querySelectorAll('[data-chart-row]')].map((r) => [r.dataset.chartRow, r.querySelector('.ch-val').textContent]);
+    expect(rows).toEqual(metrics.variants.map((v) => [v.variant_id, pct(v.accuracy)]));
+    const label = container.querySelector('[data-chart-row="V5-CL"]').getAttribute('aria-label');
+    const v = metrics.variants.find((x) => x.variant_id === 'V5-CL');
+    expect(label).toContain(`${pct(v.accuracy_ci95[0])} to ${pct(v.accuracy_ci95[1])}`);
+    expect(container.querySelector('.ch-legend').textContent).toContain(pct(metrics.baselines.majority_class.accuracy));
+    expect(container.querySelector('.ch-legend').textContent).toContain(pct(metrics.baselines.uniform_random.accuracy));
+    expect(container.textContent).toContain('not significant after Holm correction');
+  });
+  it('the pipeline runs only the checks each level has (README table), and the attending is simulated', () => {
+    const { container, getByRole } = render(<Governance />);
+    const runs = (g, loop) => {
+      fireEvent.click(getByRole('button', { name: new RegExp(`^${g}`) }));
+      if (loop) fireEvent.click(getByRole('button', { name: loop }));
+      return [...container.querySelectorAll('.pl-node.on .pl-name')].map((n) => n.textContent);
+    };
+    const base = ['Clinical question', 'Research agent', 'Diagnosis agent'];
+    const end = [`${RULES.length} fixed rules`, 'Stored answer'];
+    expect(runs('G0')).toEqual([...base, ...end]);
+    expect(runs('G1')).toEqual([...base, 'Grounding verifier', 'Conditional revision', 'Re-check', ...end]);
+    expect(runs('G2')).toEqual([...base, 'Simulated attending review', 'Conditional revision', ...end]);
+    expect(runs('G3')).toEqual([...base, 'Safety validator', 'Conditional revision', 'Re-check', ...end]);
+    expect(runs('G4', /Warnings only/)).toEqual([...base, 'Grounding verifier', 'Safety validator', 'Consistency checker', 'Simulated attending review', ...end]);
+    expect(runs('G4', /Closed loop/)).toEqual([...base, 'Grounding verifier', 'Safety validator', 'Consistency checker', 'Simulated attending review', 'Conditional revision', 'Re-check', ...end]);
+    expect(container.textContent).toMatch(/not a human clinician/);
+  });
+  it('methodology shows the negative findings', () => {
+    const { container } = render(<Methodology />);
+    expect(container.querySelector('#negative').textContent).toContain(`fixed ${report.closed_loop_effect[0].within_run_fixed} answers and broke ${report.closed_loop_effect[0].within_run_broken}`);
   });
   it('no clinical feature: nothing on the site takes a question', () => {
     render(<Overview />);
