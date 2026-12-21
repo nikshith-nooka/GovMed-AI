@@ -21,6 +21,7 @@ for (const scheme of ['light', 'dark']) {
 test('keyboard: skip link, menu and theme are reachable, focus is visible', async ({ page, browserName }) => {
   const TAB = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'; // Safari moves to links only with Option+Tab
   await page.goto('/');
+  await expect(page.locator('#root')).not.toHaveAttribute('inert'); // the prerendered page is inert until the app has adopted it
   await page.keyboard.press(TAB);
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);

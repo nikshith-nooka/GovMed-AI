@@ -269,7 +269,7 @@ makes the site unbreakable.
 
 ## Offline support
 
-After the first visit a service worker keeps the app page and its files, so the result screens, the help box and the
+After the first visit a service worker keeps every screen's page and its files, so the result screens, the help box and the
 medicine check work without a connection; a note says when you are offline. Try a case keeps the question list and
 every question you open (or all of them, with "Save all questions for offline use"). Clinician review needs the
 internet and is never cached.

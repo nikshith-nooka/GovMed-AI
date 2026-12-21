@@ -11,7 +11,7 @@ Live: https://govmed.nikshith.cv (Cloudflare Worker `nikshith-govmed`). Older au
 | Numbers | Read at build time from `results/metrics.json` and `results/rigor_report_medqa_paired.json`. `client/src/__tests__/numbers.test.jsx` checks the rendered tables, the overview sentences and `docs/MODEL_CARD.md` against those files, and fails if a decimal or percentage is typed into the screens. |
 | Re-score | `scripts/rescore_medqa.py` (stdlib) re-scores all 1,800 stored runs from `results/medqa_paired.db` against the answer key, adds majority-class and random baselines and Wilson intervals, and exits 1 if any accuracy differs from the report. `tests/test_metrics_file.py` re-runs it in pytest; CI also diffs the file. |
 | Routing | `src/pages.js` (paths, titles, descriptions) = `cloudflare/routes.js` (Worker) = `public/sitemap.xml`, enforced by `routes.test.js`. History API links; deep links and reload work (Playwright). |
-| Worker | Screens 200; unknown paths get the app page with status 404 and `no-store`; `/api/*` and missing files are plain 404s. Strict CSP (`script-src 'self'`, no inline script or style), HSTS, `X-Frame-Options: DENY`. |
+| Worker | Screens 200 (each a prerendered page, scripts/prerender.mjs); unknown paths get the not-found page (404.html) with status 404 and `no-store`; `/api/*` and missing files are plain 404s. Strict CSP (`script-src 'self'`, no inline script or style), HSTS, `X-Frame-Options: DENY`. |
 | Domain | Custom domain `govmed.nikshith.cv` plus a Worker route `govmed.nikshith.cv/*` (beats the zone's wildcard portfolio route). No other DNS change. |
 | Theme | Ledger: IBM Plex Sans, Plex Mono for numbers only, light/dark/auto (`govmed_theme` in localStorage, the only stored item; `/your-data` deletes it), accent #A2306B / #D46EA3, 4–8 px radii. Errors use `ErrorText` (role=alert, icon + words). |
 | Security | No secrets found in tracked files, git history (all branches) or the three result databases. npm audit 0 (vitest 3 → 5); pip-audit 0 known vulnerabilities (pillow 12.3 → 13.0, filelock 3.32 → 4.7). |
@@ -42,7 +42,7 @@ Live: https://govmed.nikshith.cv (Cloudflare Worker `nikshith-govmed`). Older au
 ## Evidence (first deploy of commit 90f6446; re-checked for the final commit in the report)
 
 - Status: `/`, `/results`, `/methodology`, `/datasets`, `/limitations`, `/about`, `/your-data`, `/results/` 200;
-  `/admin`, `/login`, `/no-such-page` 404 (app page); `/api/x`, `/missing.js` 404 (text).
+  `/admin`, `/login`, `/no-such-page` 404 (not-found page); `/api/x`, `/missing.js` 404 (text).
 - Real browser (Chromium, desktop 1366×900 and Pixel 7, light and dark, live site): body font IBM Plex Sans Variable,
   numbers IBM Plex Mono (both loaded), background rgb(247,247,245) light / rgb(17,19,23) dark, no horizontal page
   overflow, zero console errors except the expected 404 resource error on the not-found page.

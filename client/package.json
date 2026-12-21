@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run --coverage",
     "e2e": "playwright test",
-    "deploy": "vite build && node cloudflare/prepare.mjs && npx wrangler@4 deploy --config .cloudflare/wrangler.json --message \"commit $(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo ' + uncommitted changes')\"",
-    "test:worker": "vite build && node cloudflare/prepare.mjs && WORKER_TEST=1 vitest run --coverage.enabled=false --reporter=default --reporter=junit --outputFile.junit=test-results/junit-worker.xml",
+    "deploy": "npm run build && node cloudflare/prepare.mjs && npx wrangler@4 deploy --config .cloudflare/wrangler.json --message \"commit $(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo ' + uncommitted changes')\"",
+    "test:worker": "npm run build && node cloudflare/prepare.mjs && WORKER_TEST=1 vitest run --coverage.enabled=false --reporter=default --reporter=junit --outputFile.junit=test-results/junit-worker.xml",
     "workspace": "vite --config workspace/vite.config.js",
     "check:public": "node scripts/check-public-build.mjs"
   },

@@ -2,8 +2,8 @@
 // scripts/build_replay.py from results/medqa_paired.db; nothing here calls a model. The question list loads only on
 // this page, and each question's detail file (25 questions per file) only when one is opened.
 import { useEffect, useMemo, useState } from 'react';
-import { ErrorText, Link } from './App.jsx';
-import { CHECKS, fileUrl } from './data.js';
+import { ErrorText, Link, useHydrated } from './App.jsx';
+import { baseline, CHECKS, fileUrl } from './data.js';
 import { CHECK_NAMES, LEVEL, stagesFor } from './levels.js';
 
 export { CHECK_NAMES, LEVEL };
@@ -50,7 +50,7 @@ function useQueryId() {
     window.addEventListener('govmed:navigate', on);
     return () => { window.removeEventListener('popstate', on); window.removeEventListener('govmed:navigate', on); };
   }, []);
-  return id;
+  return useHydrated() ? id : null; // the prerendered /cases is the list
 }
 
 /** Placeholder blocks while a file loads; the words are read out, the blocks are decoration. */
@@ -83,6 +83,8 @@ export function Cases() {
         <h1>Case explorer</h1>
       </header>
       <Label />
+      {/* outside the loading state, so the page's main text is in the prerendered HTML (#26) */}
+      {!id && <p className="lede">Pick one of the {baseline.n} MedQA exam questions to see what the pipeline answered at every governance level, what each check flagged, and whether a revision fixed or broke the answer.</p>}
       {error && <LoadError what="the question list" retry={() => setAttempt((a) => a + 1)} />}
       {!error && !index && <Skeleton label="Loading the question list…" rows={4} />}
       {index && (id ? <CaseDetail index={index} id={id} /> : <CaseList index={index} />)}
@@ -100,7 +102,6 @@ function CaseList({ index }) {
   const set = (fn) => (e) => { fn(e.target.value); setShown(PAGE); };
   return (
     <>
-      <p className="lede">Pick one of the {index.questions.length} MedQA exam questions to see what the pipeline answered at every governance level, what each check flagged, and whether a revision fixed or broke the answer.</p>
       <SaveOffline index={index} />
       <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
         <label>Search the questions <input type="search" value={text} maxLength={100} onChange={set(setText)} placeholder="e.g. murmur, warfarin, 13" /></label>
