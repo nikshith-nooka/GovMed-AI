@@ -13,12 +13,13 @@
     s.src = src;
     document.head.appendChild(s);
   }
+  var afterFrame = function () { requestAnimationFrame(function () { setTimeout(start, 0); }); };
   var types = (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) || [];
-  var paint = types.indexOf('largest-contentful-paint') >= 0 ? 'largest-contentful-paint' : types.indexOf('paint') >= 0 ? 'paint' : null;
-  if (!paint) { setTimeout(start, 0); return; }
+  // Browsers without largest-contentful-paint (Safari) start after the first frame instead.
+  if (types.indexOf('largest-contentful-paint') < 0) { afterFrame(); return; }
   new PerformanceObserver(function (list, observer) {
     observer.disconnect();
-    requestAnimationFrame(function () { setTimeout(start, 0); });
-  }).observe({ type: paint, buffered: true });
+    afterFrame();
+  }).observe({ type: 'largest-contentful-paint', buffered: true });
   setTimeout(start, 2000); // a tab opened in the background reports no paint: start anyway
 })();
