@@ -3,7 +3,9 @@
 // the same, now interactive, markup. scripts/prerender.mjs puts this tag in place of Vite's module tag; data-src is the
 // app's hashed entry (public/sw.js caches it from that attribute).
 (function () {
+  // Only a hashed entry in /assets/ is loaded, whatever the attribute says.
   var src = document.currentScript.getAttribute('data-src');
+  if (!/^\/assets\/index-[\w-]+\.js$/.test(src)) return;
   var started = false;
   function start() {
     if (started) return;
