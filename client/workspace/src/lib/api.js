@@ -1,21 +1,31 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
 // ---------------------------------------------------------------- API token (optional server auth)
-// Kept in sessionStorage: it lasts until this tab closes and is never written to localStorage.
+// Kept only in this tab's memory: gone after a reload or when the tab closes, never written to any browser storage.
 const TOKEN_KEY = 'govbench.apiToken';
 export const AUTH_EVENT = 'govbench:auth-required';
 export const TOKEN_CHANGED_EVENT = 'govbench:token-changed';
 
+let apiToken = '';
+const tokenListeners = new Set();
+
+// One-time cleanup: older versions kept the token in localStorage, and an earlier build of this app in sessionStorage.
+for (const store of ['localStorage', 'sessionStorage']) {
+  try { window[store].removeItem(TOKEN_KEY); } catch { /* storage blocked: nothing to clean */ }
+}
+
 export function getApiToken() {
-  try { return window.sessionStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+  return apiToken;
 }
 
 export function setApiToken(token) {
-  try {
-    if (token) window.sessionStorage.setItem(TOKEN_KEY, token);
-    else window.sessionStorage.removeItem(TOKEN_KEY);
-    try { window.localStorage.removeItem(TOKEN_KEY); } catch { /* clears a token an older version kept */ }
-  } catch { /* storage blocked: token lasts for this page only */ }
+  apiToken = token || '';
+  tokenListeners.forEach((fn) => fn());
+}
+
+/** The current token, re-rendering when it changes. */
+export function useApiToken() {
+  return useSyncExternalStore((fn) => { tokenListeners.add(fn); return () => tokenListeners.delete(fn); }, getApiToken, () => '');
 }
 
 /** fetch() with the stored bearer token; a 401 asks the app to show the token dialog. */

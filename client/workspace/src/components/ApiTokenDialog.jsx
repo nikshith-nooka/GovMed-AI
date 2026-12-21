@@ -48,7 +48,7 @@ export default function ApiTokenDialog({ onClose, authRequired, reason }) {
             {show ? <EyeOff size={15} /> : <Eye size={15} />}
           </button>
         </div>
-        <p className="cw-muted">Kept only in this tab (sessionStorage, cleared when the tab closes) and sent as an Authorization header to this server.</p>
+        <p className="cw-muted">Kept in this tab's memory only; re-enter it after a reload and sent as an Authorization header to this server.</p>
         <div className="cw-modal-actions">
           {getApiToken() && <button type="button" className="cw-btn ghost small" onClick={() => save('')}>Remove token</button>}
           <span style={{ flex: 1 }} />

@@ -292,8 +292,8 @@ model:
 uv run govbench --benchmark benchmarks/medqa_300.json --dry-run --provider groq
 ```
 
-If you set `GOVBENCH_API_TOKEN`, enter it with the key icon in the workspace's top bar. It is kept only in that tab
-(`sessionStorage`) and cleared when the tab closes. Set `GOVBENCH_API_URL` to point the workspace at another API address.
+If you set `GOVBENCH_API_TOKEN`, enter it with the key icon in the workspace's top bar. It is kept only in that tab's
+memory, never in browser storage; re-enter it after a reload. Set `GOVBENCH_API_URL` to point the workspace at another API address.
 
 **Docker:** `docker compose up govbench-dashboard` serves the same API on port 8000, with keys and the API token
 read from `.env`. The port is open to your network, so set `GOVBENCH_API_TOKEN` first. `results/` and `benchmarks/` are

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Search, Sun, Moon, Bell, Menu, X, KeyRound, FlaskConical } from 'lucide-react';
 import ApiTokenDialog from './ApiTokenDialog';
-import { apiFetch, AUTH_EVENT, getApiToken, setExperiment, useApi, useExperiment, useTokenVersion } from '../lib/api';
+import { apiFetch, AUTH_EVENT, setExperiment, useApi, useApiToken, useExperiment, useTokenVersion } from '../lib/api';
 
 /** Which analysed experiment the results pages show; listed by the server, never a free-form path. */
 function ExperimentPicker() {
@@ -42,7 +42,7 @@ export default function TopNavbar({ onToggleSidebar, isSidebarOpen, onSearch, on
   const [authRequired, setAuthRequired] = useState(false);
   const [tokenDialog, setTokenDialog] = useState(null); // null | 'manual' | 'unauthorized'
   const tokenVersion = useTokenVersion();
-  const hasToken = !!getApiToken();
+  const hasToken = !!useApiToken();
   const closeTokenDialog = useCallback(() => setTokenDialog(null), []);
 
   useEffect(() => {
