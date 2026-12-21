@@ -25,6 +25,11 @@ const QUESTIONS = [
   ['Can this site diagnose my symptoms?', 'advice'],
 ];
 
+// Added with the new features; same rule: written before the run, reported.
+const NEW_FEATURES = [
+  ['How does the medicine check work?', 'medcheck'],
+];
+
 // 10 held-out questions, written after the tuning above and never tuned on (first and only run: see the log line).
 const HELD_OUT = [
   ['Is this a medical device?', 'advice'], ['What does V5-CL mean and how did it score?', 'accuracy'],
@@ -58,6 +63,9 @@ describe('help box', () => {
     const miss = HELD_OUT.filter(([q, id]) => ask(q)?.id !== id).map(([q, id]) => [q, ask(q)?.id ?? null, id]);
     console.log(`help box held-out: ${10 - miss.length}/10`, miss);
     expect(10 - miss.length).toBeGreaterThanOrEqual(7);
+  });
+  it('answers about the new features', () => {
+    for (const [q, id] of NEW_FEATURES) expect(ask(q)?.id, q).toBe(id);
   });
   it('never answers off-topic or medical questions with site content', () => {
     for (const q of REFUSE) expect([null, 'advice'], q).toContain(ask(q)?.id ?? null);

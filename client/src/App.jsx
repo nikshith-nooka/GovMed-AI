@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DESCRIPTIONS, NAV, PATHS, pageOf, titleOf } from './pages.js';
 import { REPO } from './data.js';
+import { MedicineCheck } from './MedicineCheck.jsx';
 import { About, Datasets, Limitations, Methodology, Overview, Results } from './Screens.jsx';
 
 const THEME_KEY = 'govmed_theme'; // same key as public/theme.js
@@ -90,7 +91,7 @@ function YourData() {
   );
 }
 
-const SCREENS = { overview: Overview, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
+const SCREENS = { overview: Overview, medicine: MedicineCheck, results: Results, methodology: Methodology, datasets: Datasets, limitations: Limitations, about: About, data: YourData };
 
 /** True while the browser says it has no connection. */
 function useOffline() {

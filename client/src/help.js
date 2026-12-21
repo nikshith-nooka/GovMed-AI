@@ -43,6 +43,8 @@ export const ANSWERS = [
     a: 'Run python3 scripts/rescore_medqa.py: it re-scores all stored runs without calling a model and fails if any accuracy differs from the report. Every number on this site is read from results/metrics.json.' },
   { id: 'cite', k: 'cite citation paper reference bibtex',
     a: 'Use CITATION.cff in the GitHub repository (GitHub shows a "Cite this repository" button).' },
+  { id: 'medcheck', k: 'medicine check interaction drug drugs safety rules contraindication warn warning combination pharmacist',
+    a: 'The Medicine check page runs the 14 fixed contraindication rules from the research pipeline in your browser. It is educational: not a drug-interaction database and not advice. No warning does not mean safe; ask a doctor or pharmacist, and call 112 in an emergency in India.' },
   { id: 'bug', k: 'bug problem broken error report issue wrong mistake feedback',
     a: 'Please open an issue on GitHub with the Report a problem link below.' },
   { id: 'limits', k: 'limitations limits weakness caveat trust generalise generalize one model',

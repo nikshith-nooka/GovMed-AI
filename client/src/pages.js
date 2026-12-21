@@ -3,6 +3,7 @@
 // src/__tests__/routes.test.js fails if the three differ.
 export const PATHS = {
   overview: '/',
+  medicine: '/medicine-check',
   results: '/results',
   methodology: '/methodology',
   datasets: '/datasets',
@@ -12,12 +13,13 @@ export const PATHS = {
 };
 
 export const NAV = [
-  ['overview', 'Overview'], ['results', 'Results'], ['methodology', 'Methodology'], ['datasets', 'Datasets'],
+  ['overview', 'Overview'], ['medicine', 'Medicine check'], ['results', 'Results'], ['methodology', 'Methodology'], ['datasets', 'Datasets'],
   ['limitations', 'Limitations'], ['about', 'About'], ['data', 'Your data'],
 ];
 
 export const TITLES = {
   overview: 'GovBench-Clinical: do safety checks make medical AI safer?',
+  medicine: 'Medicine safety check (educational)',
   results: 'Results',
   methodology: 'Methodology',
   datasets: 'Datasets and licences',
@@ -28,6 +30,7 @@ export const TITLES = {
 
 export const DESCRIPTIONS = {
   overview: 'Results of a measurement audit: whether governance checks in a multi-agent language-model pipeline change accuracy on 300 MedQA questions, with baselines. No medical advice.',
+  medicine: 'Enter medicines, conditions and allergies to see which of the 14 fixed contraindication rules warn. Runs in your browser; not medical advice.',
   results: 'Accuracy against random and majority-class baselines, paired tests, revisions, alert AUROC, calibration and cost for each governance level on 300 MedQA questions.',
   methodology: 'How GovBench-Clinical runs each governance level, samples the questions, scores answers and tests differences.',
   datasets: 'The datasets behind GovBench-Clinical, with sources, licences and what is and is not shown.',

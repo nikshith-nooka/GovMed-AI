@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const screens = [
   ['/', /^GovBench-Clinical: do safety checks/, 'Do safety checks make medical AI more accurate?'],
+  ['/medicine-check', /^Medicine safety check \(educational\) · /, 'Medicine safety check'],
   ['/results', /^Results · GovBench-Clinical$/, 'Results'],
   ['/methodology', /^Methodology · /, 'Methodology'],
   ['/datasets', /^Datasets and licences · /, 'Datasets and licences'],
@@ -61,10 +62,11 @@ test('the negative results stay visible', async ({ page }) => {
   await expect(page.locator('main')).toContainText('not significant');
 });
 
-test('no sign-in; the only input is the help box on /about', async ({ page }) => {
+const INPUTS = { '/about': 1, '/medicine-check': 5 }; // help box; medicine check (3 lists + 2 numbers)
+test('no sign-in; inputs only where a feature needs them', async ({ page }) => {
   for (const [path] of screens) {
     await page.goto(path);
-    await expect(page.locator('input, textarea')).toHaveCount(path === '/about' ? 1 : 0);
+    await expect(page.locator('input, textarea')).toHaveCount(INPUTS[path] || 0);
     await expect(page.getByText(/log ?in|sign ?in|password/i)).toHaveCount(0);
   }
 });

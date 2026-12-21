@@ -116,3 +116,20 @@ footer .bar { padding: 1.25rem; display: block; }
 .help-row input { flex: 1 1 14rem; min-width: 0; font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--ink-2); border-radius: 6px; padding: .5rem .65rem; }
 .answer { max-width: 40rem; }
 .offline { margin: 0; padding: .5rem 1rem; text-align: center; background: var(--card); border-bottom: 1px solid var(--line); font-weight: 600; }
+
+/* Forms on /medicine-check, /cases and /review */
+.btn:not(.btn-primary):not(.btn-danger) { background: var(--card); color: var(--ink); border-color: var(--ink-2); }
+.field { border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem 1rem; margin: 0 0 1rem; background: var(--card); }
+.field legend { font-weight: 600; padding: 0 .35rem; }
+.field input, .field select, .field textarea { font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--ink-2); border-radius: 6px; padding: .45rem .6rem; min-width: 0; }
+.chips { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: .15rem .3rem .15rem .75rem; margin: 0; }
+.chips button { border: 0; background: none; color: var(--ink); font-size: 1.1rem; line-height: 1; cursor: pointer; min-width: 32px; min-height: 32px; border-radius: 999px; }
+.nums { display: flex; flex-wrap: wrap; gap: 1rem; }
+.nums label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; flex: 1 1 12rem; }
+.alerts { padding: 0; list-style: none; }
+.rule { border: 1px solid var(--line); border-left: 4px solid var(--ink-2); border-radius: 6px; background: var(--card); padding: .75rem 1rem; margin-bottom: .75rem; }
+.rule p { margin: 0 0 .4rem; }
+.rule.sev-critical, .rule.sev-high { border-left-color: var(--danger); }
+.rule.sev-medium { border-left-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .btn, .chips button { transition: background-color .15s ease; } }
