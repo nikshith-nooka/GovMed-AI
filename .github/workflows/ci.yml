@@ -34,7 +34,13 @@ jobs:
       - name: Dependency audit
         run: |
           uv export --frozen --no-hashes --extra dev --no-emit-project -o req.txt
-          uvx pip-audit -r req.txt --no-deps --disable-pip --progress-spinner off
+          # One advisory is ignored, by ID, until a fixed Pillow exists (remove with #38):
+          # CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9, Pillow ImageMath integer divide/modulo crash (moderate).
+          # 2026-12-25: every released Pillow is affected (13.0.0 is the latest), so there is nothing to bump or pin to.
+          # Pillow is here only through matplotlib (scripts/make_paper_figures.py writes PNGs); nothing in this
+          # repository calls ImageMath or opens an image it did not draw itself, and the site takes no image uploads.
+          # https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9
+          uvx pip-audit -r req.txt --no-deps --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940
       - uses: actions/upload-artifact@v7
         if: always()
         with:
