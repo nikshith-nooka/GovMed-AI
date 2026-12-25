@@ -10,6 +10,10 @@ const add = async (page, list, value) => {
 test('medicine check: warns, explains, sends nothing', async ({ page }) => {
   const requests = [];
   await page.goto('/medicine-check', { waitUntil: 'networkidle' });
+  // The app script starts after the first frame (scripts/boot.js), which can be later than "network idle" (#36):
+  // wait until React has taken over the page and the service worker it registers is active, then start counting.
+  await expect(page.locator('#root')).not.toHaveAttribute('inert');
+  await page.evaluate(() => navigator.serviceWorker.ready);
   // Fonts and the favicon may still load late in WebKit; anything else would be the form sending data.
   page.on('request', (r) => { if (!/\/(assets\/[^/]+\.woff2|favicon\.svg)$/.test(r.url())) requests.push(`${r.method()} ${r.url()}`); });
   await expect(page.getByRole('note')).toContainText('112');
