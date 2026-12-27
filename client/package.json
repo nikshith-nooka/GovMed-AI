@@ -31,7 +31,7 @@
     "chart.js": "^4.6.3",
     "jsdom": "^27.4.0",
     "lucide-react": "^1.94.0",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.99.0",
     "react-chartjs-2": "^5.3.1",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
